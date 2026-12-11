@@ -83,12 +83,17 @@ fun LinkuppApp(viewModel: LinkuppViewModel) {
     val prefs by viewModel.sessionPrefs.collectAsStateWithLifecycle()
     val conversations by viewModel.conversations.collectAsStateWithLifecycle()
     val contacts by viewModel.contacts.collectAsStateWithLifecycle()
+    val incomingRequests by viewModel.incomingRequests.collectAsStateWithLifecycle()
+    val userSearchResults by viewModel.userSearchResults.collectAsStateWithLifecycle()
+    val isSearchingUsers by viewModel.isSearchingUsers.collectAsStateWithLifecycle()
     val callRecords by viewModel.callRecords.collectAsStateWithLifecycle()
     val statusUpdates by viewModel.statusUpdates.collectAsStateWithLifecycle()
     val meshPeers by viewModel.meshPeers.collectAsStateWithLifecycle()
     val totalMessageCount by viewModel.totalMessageCount.collectAsStateWithLifecycle()
     val activeConversationId by viewModel.activeConversationId.collectAsStateWithLifecycle()
+    val selectedConversationFallback by viewModel.selectedConversationFallback.collectAsStateWithLifecycle()
     val activeMessages by viewModel.activeMessages.collectAsStateWithLifecycle()
+    val sendingMessageIds by viewModel.sendingMessageIds.collectAsStateWithLifecycle()
     val activeStoryId by viewModel.activeStoryId.collectAsStateWithLifecycle()
     val activeStoryActivities by viewModel.activeStoryActivities.collectAsStateWithLifecycle()
     val activeCall by viewModel.activeCall.collectAsStateWithLifecycle()
@@ -232,11 +237,21 @@ fun LinkuppApp(viewModel: LinkuppViewModel) {
                                 launchSingleTop = true
                             }
                         },
-                        onGoogleLoginSuccess = { email, rememberMe ->
-                            viewModel.onGoogleSignInSuccess(email, rememberMe)
-                            navController.navigate(MainNavTab.CHATS.route) {
-                                popUpTo(LinkuppRoutes.AUTH) { inclusive = true }
-                                launchSingleTop = true
+                        onGoogleSignInWithToken = { idToken, rememberMe, cb ->
+                            viewModel.signInWithGoogleIdToken(idToken, rememberMe) { success, emailVerified, err ->
+                                cb(success, emailVerified, err)
+                                if (success) {
+                                    val dest = if (emailVerified) {
+                                        MainNavTab.CHATS.route
+                                    } else {
+                                        viewModel.setPendingEmail(Firebase.auth.currentUser?.email.orEmpty())
+                                        LinkuppRoutes.VERIFY_EMAIL
+                                    }
+                                    navController.navigate(dest) {
+                                        popUpTo(LinkuppRoutes.AUTH) { inclusive = true }
+                                        launchSingleTop = true
+                                    }
+                                }
                             }
                         },
                         onNavigateToVerifyEmail = { email ->
@@ -324,11 +339,12 @@ fun LinkuppApp(viewModel: LinkuppViewModel) {
 
                 composable(LinkuppRoutes.ACTIVE_CHAT) {
                     val activeConv = conversations.firstOrNull { it.id == activeConversationId }
-                        ?: conversations.firstOrNull()
+                        ?: selectedConversationFallback
                     if (activeConv != null) {
                         ActiveChatScreen(
                             conversation = activeConv,
                             messages = activeMessages,
+                            sendingMessageIds = sendingMessageIds,
                             onBack = { navController.popBackStack() },
                             onStartVoiceCall = {
                                 viewModel.startCall(
@@ -366,9 +382,13 @@ fun LinkuppApp(viewModel: LinkuppViewModel) {
                 composable(MainNavTab.CONTACTS.route) {
                     ContactsScreen(
                         contacts = contacts,
-                        onAcceptRequest = { contactId -> viewModel.acceptContact(contactId) },
-                        onDeclineRequest = { contactId -> viewModel.declineContact(contactId) },
-                        onAddContact = { contactId -> viewModel.addSearchContact(contactId) },
+                        incomingRequests = incomingRequests,
+                        searchResults = userSearchResults,
+                        isSearching = isSearchingUsers,
+                        onSearchQueryChange = { query -> viewModel.updateContactSearchQuery(query) },
+                        onSendRequest = { target -> viewModel.sendContactRequest(target) },
+                        onAcceptRequest = { req -> viewModel.acceptContactRequest(req) },
+                        onDeclineRequest = { reqId -> viewModel.declineContactRequest(reqId) },
                         onOpenChat = { contact ->
                             viewModel.openChatForContact(contact) {
                                 navController.navigate(LinkuppRoutes.ACTIVE_CHAT)

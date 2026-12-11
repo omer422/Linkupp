@@ -63,6 +63,8 @@ import androidx.compose.ui.unit.dp
 import com.example.ui.components.AmbientGlowBackground
 import com.example.ui.components.GlassCard
 import android.app.Activity
+import android.content.Context
+import android.content.ContextWrapper
 import android.util.Log
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.platform.LocalContext
@@ -70,26 +72,32 @@ import androidx.credentials.CredentialManager
 import androidx.credentials.CustomCredential
 import androidx.credentials.GetCredentialRequest
 import androidx.credentials.exceptions.GetCredentialCancellationException
+import androidx.credentials.exceptions.GetCredentialException
+import androidx.credentials.exceptions.NoCredentialException
+import com.google.android.libraries.identity.googleid.GetGoogleIdOption
 import com.google.android.libraries.identity.googleid.GetSignInWithGoogleOption
 import com.google.android.libraries.identity.googleid.GoogleIdTokenCredential
 import com.google.android.libraries.identity.googleid.GoogleIdTokenCredential.Companion.TYPE_GOOGLE_ID_TOKEN_CREDENTIAL
-import com.google.firebase.Firebase
-import com.google.firebase.auth.GoogleAuthProvider
-import com.google.firebase.auth.auth
 import com.linkupp.messenger.R
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.launch
-import kotlinx.coroutines.tasks.await
 import com.example.ui.components.LinkuppMonogram
 import com.example.ui.components.PrimaryGradientButton
 import com.example.ui.theme.LinkuppMonoSmall
 import com.example.ui.theme.LocalLinkuppColors
+
+private tailrec fun Context?.findActivity(): Activity? = when (this) {
+    is Activity -> this
+    is ContextWrapper -> baseContext.findActivity()
+    else -> null
+}
 
 @Composable
 fun AuthScreen(
     initialEmail: String,
     initialRememberMe: Boolean,
     onLoginSuccess: (email: String, rememberMe: Boolean) -> Unit,
-    onGoogleLoginSuccess: (email: String, rememberMe: Boolean) -> Unit,
+    onGoogleSignInWithToken: (idToken: String, rememberMe: Boolean, (Boolean, Boolean, String?) -> Unit) -> Unit,
     onNavigateToVerifyEmail: (email: String) -> Unit,
     onNavigateToForgotPassword: () -> Unit,
     onOpenOffGridMesh: () -> Unit,
@@ -216,41 +224,73 @@ fun AuthScreen(
                                         errorMessage = null
 
                                         val clientId = try {
-                                            context.getString(R.string.default_web_client_id)
+                                            context.getString(R.string.default_web_client_id).trim()
                                         } catch (e: Exception) {
                                             isLoading = false
-                                            errorMessage = "Google Client ID configuration not found"
+                                            errorMessage = "Google Client ID configuration missing (default_web_client_id): ${e.localizedMessage}"
+                                            return@clickable
+                                        }
+                                        if (clientId.isBlank()) {
+                                            isLoading = false
+                                            errorMessage = "default_web_client_id in google-services.json is empty."
+                                            return@clickable
+                                        }
+                                        val activity = context.findActivity() ?: run {
+                                            isLoading = false
+                                            errorMessage = "Unable to launch Google Sign-In without an Activity context."
                                             return@clickable
                                         }
 
-                                        val signInOption = GetSignInWithGoogleOption.Builder(serverClientId = clientId).build()
-                                        val request = GetCredentialRequest.Builder().addCredentialOption(signInOption).build()
-
                                         coroutineScope.launch {
                                             try {
-                                                val activity = context as? Activity ?: run {
-                                                    isLoading = false
-                                                    errorMessage = "Activity context required for Google Sign-In"
-                                                    return@launch
+                                                val cred = try {
+                                                    val signInOption = GetSignInWithGoogleOption.Builder(serverClientId = clientId).build()
+                                                    val request = GetCredentialRequest.Builder()
+                                                        .addCredentialOption(signInOption)
+                                                        .build()
+                                                    credentialManager.getCredential(activity, request).credential
+                                                } catch (_: NoCredentialException) {
+                                                    val googleIdOption = GetGoogleIdOption.Builder()
+                                                        .setFilterByAuthorizedAccounts(false)
+                                                        .setServerClientId(clientId)
+                                                        .setAutoSelectEnabled(false)
+                                                        .build()
+                                                    val fallbackRequest = GetCredentialRequest.Builder()
+                                                        .addCredentialOption(googleIdOption)
+                                                        .build()
+                                                    credentialManager.getCredential(activity, fallbackRequest).credential
                                                 }
-                                                val response = credentialManager.getCredential(activity, request)
-                                                val cred = response.credential
+
                                                 if (cred is CustomCredential && cred.type == TYPE_GOOGLE_ID_TOKEN_CREDENTIAL) {
                                                     val token = GoogleIdTokenCredential.createFrom(cred.data).idToken
-                                                    val authResult = Firebase.auth.signInWithCredential(
-                                                        GoogleAuthProvider.getCredential(token, null)
-                                                    ).await()
-                                                    val user = authResult.user
-                                                    val userEmail = user?.email ?: "user@linkupp.im"
-                                                    isLoading = false
-                                                    onGoogleLoginSuccess(userEmail, rememberMe)
+                                                    onGoogleSignInWithToken(token, rememberMe) { success, _, err ->
+                                                        isLoading = false
+                                                        if (!success) {
+                                                            errorMessage = err ?: "Google Sign-In failed during Firebase setup."
+                                                        }
+                                                    }
                                                 } else {
                                                     isLoading = false
-                                                    errorMessage = "Unexpected credential format"
+                                                    errorMessage = "Unexpected Google credential type: ${cred.type}"
                                                 }
+                                            } catch (e: CancellationException) {
+                                                throw e
                                             } catch (e: GetCredentialCancellationException) {
-                                                Log.w("Auth", "Google Sign-In cancelled: ${e.message}")
+                                                Log.w("Auth", "Google Sign-In cancelled/dismissed: ${e.message}", e)
                                                 isLoading = false
+                                                errorMessage = if (!e.message.isNullOrBlank()) {
+                                                    "Google Sign-In cancelled: ${e.message}"
+                                                } else {
+                                                    "Google Sign-In cancelled or blocked (ensure Debug SHA-1 is added in Firebase Console)."
+                                                }
+                                            } catch (e: GetCredentialException) {
+                                                Log.e("Auth", "Google Sign-In GetCredentialException [${e.type}]", e)
+                                                isLoading = false
+                                                val detail = e.errorMessage?.toString()
+                                                    ?: e.localizedMessage
+                                                    ?: e.message
+                                                    ?: "Check Play Services and Firebase SHA-1 fingerprint."
+                                                errorMessage = "Google Sign-In error [${e.type}]: $detail"
                                             } catch (e: Exception) {
                                                 Log.e("Auth", "Google Sign-In failed", e)
                                                 isLoading = false
@@ -260,7 +300,7 @@ fun AuthScreen(
                                                 ) {
                                                     "No internet connection. Please check your Wi-Fi or mobile data and try again."
                                                 } else {
-                                                    e.localizedMessage ?: "Google Sign-In failed. Please try again."
+                                                    e.localizedMessage ?: e.message ?: "Google Sign-In failed. Please try again."
                                                 }
                                             }
                                         }

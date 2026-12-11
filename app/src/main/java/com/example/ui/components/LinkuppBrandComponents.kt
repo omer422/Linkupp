@@ -42,7 +42,6 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.blur
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Offset
@@ -76,19 +75,17 @@ fun AmbientGlowBackground(
             .fillMaxSize()
             .background(colors.background)
     ) {
-        // Subtle radial ambient glow matching Stitch Boot/Auth backgrounds
+        // Lightweight multi-stop radial ambient glow matching Stitch Boot/Auth backgrounds without GPU blur passes
         Box(
             modifier = Modifier
                 .align(Alignment.Center)
-                .size(320.dp)
+                .size(440.dp)
                 .offset(x = (-16).dp, y = (-24).dp)
-                .blur(90.dp)
                 .background(
                     Brush.radialGradient(
-                        listOf(
-                            colors.electricBlue.copy(alpha = if (colors.isDark) 0.22f else 0.10f),
-                            Color.Transparent
-                        )
+                        0.0f to colors.electricBlue.copy(alpha = if (colors.isDark) 0.16f else 0.08f),
+                        0.55f to colors.electricBlue.copy(alpha = if (colors.isDark) 0.06f else 0.03f),
+                        1.0f to Color.Transparent
                     ),
                     CircleShape
                 )
@@ -96,15 +93,13 @@ fun AmbientGlowBackground(
         Box(
             modifier = Modifier
                 .align(Alignment.Center)
-                .size(220.dp)
+                .size(320.dp)
                 .offset(x = 36.dp, y = 24.dp)
-                .blur(72.dp)
                 .background(
                     Brush.radialGradient(
-                        listOf(
-                            colors.accent.copy(alpha = if (colors.isDark) 0.16f else 0.08f),
-                            Color.Transparent
-                        )
+                        0.0f to colors.accent.copy(alpha = if (colors.isDark) 0.12f else 0.06f),
+                        0.55f to colors.accent.copy(alpha = if (colors.isDark) 0.04f else 0.02f),
+                        1.0f to Color.Transparent
                     ),
                     CircleShape
                 )

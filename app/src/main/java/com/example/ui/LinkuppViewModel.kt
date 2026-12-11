@@ -3,7 +3,11 @@ package com.example.ui
 import android.app.Application
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
+import com.example.data.ContactRelationStatus
+import com.example.data.ContactRequestUi
 import com.example.data.LinkuppRepository
+import com.example.data.UserDirectoryEntry
+import com.example.data.UserSearchResultUi
 import com.example.data.local.CallRecordEntity
 import com.example.data.local.ChatMessageEntity
 import com.example.data.local.ContactEntity
@@ -29,14 +33,20 @@ import java.io.IOException
 import java.net.ConnectException
 import java.net.SocketTimeoutException
 import java.net.UnknownHostException
+import java.util.UUID
 import kotlinx.coroutines.ExperimentalCoroutinesApi
+import kotlinx.coroutines.Job
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.flatMapLatest
 import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.flow.stateIn
+import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 
 data class ActiveCallUiState(
@@ -72,6 +82,47 @@ class LinkuppViewModel(application: Application) : AndroidViewModel(application)
         emptyList()
     )
 
+    val incomingRequests: StateFlow<List<ContactRequestUi>> = repository.incomingContactRequests.stateIn(
+        viewModelScope,
+        SharingStarted.WhileSubscribed(5_000),
+        emptyList()
+    )
+
+    private val outgoingPendingIds: StateFlow<Set<String>> = repository.outgoingPendingRequestIds.stateIn(
+        viewModelScope,
+        SharingStarted.WhileSubscribed(5_000),
+        emptySet()
+    )
+
+    private val _rawSearchResults = MutableStateFlow<List<UserDirectoryEntry>>(emptyList())
+    private val _isSearchingUsers = MutableStateFlow(false)
+    val isSearchingUsers: StateFlow<Boolean> = _isSearchingUsers.asStateFlow()
+
+    val userSearchResults: StateFlow<List<UserSearchResultUi>> = combine(
+        _rawSearchResults,
+        contacts,
+        incomingRequests,
+        outgoingPendingIds
+    ) { directory, addedContacts, incoming, outgoingIds ->
+        val addedIds = addedContacts.map { it.id }.toSet()
+        val incomingIds = incoming.map { it.fromUserId }.toSet()
+        directory.map { entry ->
+            val relation = when {
+                entry.uid in addedIds -> ContactRelationStatus.ADDED
+                entry.uid in outgoingIds -> ContactRelationStatus.REQUEST_SENT
+                entry.uid in incomingIds -> ContactRelationStatus.REQUEST_RECEIVED
+                else -> ContactRelationStatus.NONE
+            }
+            UserSearchResultUi(
+                uid = entry.uid,
+                username = entry.username,
+                email = entry.email,
+                initials = entry.initials,
+                relationStatus = relation
+            )
+        }
+    }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), emptyList())
+
     val callRecords: StateFlow<List<CallRecordEntity>> = repository.callRecords.stateIn(
         viewModelScope,
         SharingStarted.WhileSubscribed(5_000),
@@ -99,11 +150,40 @@ class LinkuppViewModel(application: Application) : AndroidViewModel(application)
     private val _activeConversationId = MutableStateFlow<String?>(null)
     val activeConversationId: StateFlow<String?> = _activeConversationId.asStateFlow()
 
-    val activeMessages: StateFlow<List<ChatMessageEntity>> = _activeConversationId
+    private val _selectedConversationFallback = MutableStateFlow<ConversationEntity?>(null)
+    val selectedConversationFallback: StateFlow<ConversationEntity?> = _selectedConversationFallback.asStateFlow()
+
+    private val _optimisticMessages = MutableStateFlow<List<ChatMessageEntity>>(emptyList())
+
+    private val _firestoreMessages: Flow<List<ChatMessageEntity>> = _activeConversationId
         .flatMapLatest { id ->
             if (id == null) flowOf(emptyList()) else repository.observeMessages(id)
         }
-        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), emptyList())
+
+    val activeMessages: StateFlow<List<ChatMessageEntity>> = combine(
+        _activeConversationId,
+        _firestoreMessages,
+        _optimisticMessages
+    ) { activeId, firestoreMsgs, pendingMsgs ->
+        if (activeId == null) return@combine emptyList()
+        val existingIds = firestoreMsgs.map { it.id }.toSet()
+        val stillPending = pendingMsgs.filter { it.conversationId == activeId && it.id !in existingIds }
+        if (stillPending.isEmpty()) {
+            firestoreMsgs
+        } else {
+            (firestoreMsgs + stillPending).sortedWith(
+                compareBy<ChatMessageEntity> { it.createdAt }.thenBy { it.id }
+            )
+        }
+    }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), emptyList())
+
+    val sendingMessageIds: StateFlow<Set<Long>> = combine(
+        _firestoreMessages,
+        _optimisticMessages
+    ) { firestoreMsgs, pendingMsgs ->
+        val existingIds = firestoreMsgs.map { it.id }.toSet()
+        pendingMsgs.filter { it.id !in existingIds }.map { it.id }.toSet()
+    }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), emptySet())
 
     private val _activeStoryId = MutableStateFlow("story_official")
     val activeStoryId: StateFlow<String> = _activeStoryId.asStateFlow()
@@ -125,6 +205,11 @@ class LinkuppViewModel(application: Application) : AndroidViewModel(application)
     val firestoreError: StateFlow<String?> = _firestoreError.asStateFlow()
 
     init {
+        viewModelScope.launch {
+            repository.listenerErrors.collect { err ->
+                _firestoreError.value = formatFirebaseError(err)
+            }
+        }
         viewModelScope.launch {
             repository.ensureSeeded()
             if (Firebase.auth.currentUser != null) {
@@ -148,15 +233,17 @@ class LinkuppViewModel(application: Application) : AndroidViewModel(application)
             }
             is FirebaseFirestoreException -> when (e.code) {
                 FirebaseFirestoreException.Code.PERMISSION_DENIED ->
-                    "Database access denied. Ensure your Firestore Security Rules are published in Firebase Console."
+                    "[PERMISSION_DENIED] Database access denied: ${e.message ?: "Ensure your Firestore Security Rules are published in Firebase Console."}"
+                FirebaseFirestoreException.Code.FAILED_PRECONDITION ->
+                    "[FAILED_PRECONDITION] Firestore query precondition/index error: ${e.message ?: "Missing required index."}"
                 FirebaseFirestoreException.Code.NOT_FOUND ->
-                    "Cloud Firestore database does not exist yet in Firebase Console. Create the (default) Firestore database first."
+                    "[NOT_FOUND] Cloud Firestore database does not exist yet in Firebase Console. Create the (default) Firestore database first."
                 FirebaseFirestoreException.Code.UNAVAILABLE,
                 FirebaseFirestoreException.Code.DEADLINE_EXCEEDED ->
-                    "Unable to reach Cloud Firestore. Please check your internet connection and try again."
+                    "[${e.code.name}] Unable to reach Cloud Firestore. Please check your internet connection and try again."
                 FirebaseFirestoreException.Code.UNAUTHENTICATED ->
-                    "Your session has expired. Please sign in again."
-                else -> "Cloud Firestore error: ${e.localizedMessage ?: "Please try again."}"
+                    "[UNAUTHENTICATED] Your session has expired. Please sign in again."
+                else -> "[${e.code.name}] Cloud Firestore error: ${e.localizedMessage ?: "Please try again."}"
             }
             is FirebaseAuthInvalidUserException ->
                 "No account found with this email address."
@@ -222,25 +309,81 @@ class LinkuppViewModel(application: Application) : AndroidViewModel(application)
         }
     }
 
+    private var searchJob: Job? = null
+
     fun selectConversation(conversationId: String) {
         _activeConversationId.value = conversationId
+        _selectedConversationFallback.value = conversations.value.firstOrNull { it.id == conversationId }
         viewModelScope.launch {
             repository.markConversationRead(conversationId)
         }
     }
 
     fun sendTextMessage(conversationId: String, body: String) {
-        if (body.isBlank()) return
-        val sender = sessionPrefs.value.displayName
+        val trimmed = body.trim()
+        if (trimmed.isBlank()) return
+
+        val msgUuid = UUID.randomUUID().toString()
+        val stableId = repository.stableMessageId(msgUuid)
+        val clientTs = repository.nextClientTimestampMs()
+        val optimistic = ChatMessageEntity(
+            id = stableId,
+            conversationId = conversationId,
+            senderName = "You",
+            isOutgoing = true,
+            body = trimmed,
+            timestampLabel = repository.formatTimestampMs(clientTs),
+            createdAt = clientTs
+        )
+        _optimisticMessages.update { it + optimistic }
+
         viewModelScope.launch {
-            repository.sendTextMessage(conversationId, sender, body.trim())
+            try {
+                repository.sendTextMessage(
+                    threadId = conversationId,
+                    body = trimmed,
+                    msgUuid = msgUuid,
+                    clientTs = clientTs
+                )
+                _firestoreError.value = null
+            } catch (e: Exception) {
+                _firestoreError.value = formatFirebaseError(e)
+            } finally {
+                _optimisticMessages.update { list -> list.filterNot { it.id == stableId } }
+            }
         }
     }
 
     fun sendVoiceNote(conversationId: String, duration: String) {
-        val sender = sessionPrefs.value.displayName
+        val msgUuid = UUID.randomUUID().toString()
+        val stableId = repository.stableMessageId(msgUuid)
+        val clientTs = repository.nextClientTimestampMs()
+        val body = "🎤 Voice Note ($duration)"
+        val optimistic = ChatMessageEntity(
+            id = stableId,
+            conversationId = conversationId,
+            senderName = "You",
+            isOutgoing = true,
+            body = body,
+            timestampLabel = repository.formatTimestampMs(clientTs),
+            createdAt = clientTs
+        )
+        _optimisticMessages.update { it + optimistic }
+
         viewModelScope.launch {
-            repository.sendVoiceNote(conversationId, sender, duration)
+            try {
+                repository.sendVoiceNote(
+                    threadId = conversationId,
+                    duration = duration,
+                    msgUuid = msgUuid,
+                    clientTs = clientTs
+                )
+                _firestoreError.value = null
+            } catch (e: Exception) {
+                _firestoreError.value = formatFirebaseError(e)
+            } finally {
+                _optimisticMessages.update { list -> list.filterNot { it.id == stableId } }
+            }
         }
     }
 
@@ -252,22 +395,78 @@ class LinkuppViewModel(application: Application) : AndroidViewModel(application)
 
     fun openChatForContact(contact: ContactEntity, onReady: (String) -> Unit) {
         viewModelScope.launch {
-            val convId = repository.createOrOpenChatForContact(contact)
-            _activeConversationId.value = convId
-            onReady(convId)
+            try {
+                val (threadId, conv) = repository.createOrOpenChatForContact(contact)
+                _selectedConversationFallback.value = conv
+                _activeConversationId.value = threadId
+                _firestoreError.value = null
+                onReady(threadId)
+            } catch (e: Exception) {
+                _firestoreError.value = formatFirebaseError(e)
+            }
         }
     }
 
-    fun acceptContact(contactId: String) {
-        viewModelScope.launch { repository.acceptContact(contactId) }
+    fun updateContactSearchQuery(query: String) {
+        searchJob?.cancel()
+        val trimmed = query.trim()
+        if (trimmed.isBlank()) {
+            _rawSearchResults.value = emptyList()
+            _isSearchingUsers.value = false
+            return
+        }
+        searchJob = viewModelScope.launch {
+            _isSearchingUsers.value = true
+            delay(250L)
+            try {
+                _rawSearchResults.value = repository.searchUsers(trimmed)
+                _firestoreError.value = null
+            } catch (e: Exception) {
+                _firestoreError.value = formatFirebaseError(e)
+            } finally {
+                _isSearchingUsers.value = false
+            }
+        }
     }
 
-    fun declineContact(contactId: String) {
-        viewModelScope.launch { repository.declineContact(contactId) }
+    fun sendContactRequest(target: UserSearchResultUi) {
+        viewModelScope.launch {
+            try {
+                repository.sendContactRequest(
+                    UserDirectoryEntry(
+                        uid = target.uid,
+                        username = target.username,
+                        email = target.email,
+                        initials = target.initials
+                    )
+                )
+                _firestoreError.value = null
+            } catch (e: Exception) {
+                _firestoreError.value = formatFirebaseError(e)
+            }
+        }
     }
 
-    fun addSearchContact(contactId: String) {
-        viewModelScope.launch { repository.addSearchContact(contactId) }
+    fun acceptContactRequest(request: ContactRequestUi) {
+        viewModelScope.launch {
+            try {
+                repository.acceptContactRequest(request)
+                _firestoreError.value = null
+            } catch (e: Exception) {
+                _firestoreError.value = formatFirebaseError(e)
+            }
+        }
+    }
+
+    fun declineContactRequest(requestId: String) {
+        viewModelScope.launch {
+            try {
+                repository.declineContactRequest(requestId)
+                _firestoreError.value = null
+            } catch (e: Exception) {
+                _firestoreError.value = formatFirebaseError(e)
+            }
+        }
     }
 
     fun startCall(
@@ -335,6 +534,30 @@ class LinkuppViewModel(application: Application) : AndroidViewModel(application)
     fun completeLogin(email: String, rememberMe: Boolean) {
         viewModelScope.launch {
             repository.setSession(loggedIn = true, email = email, rememberMe = rememberMe)
+        }
+    }
+
+    fun signInWithGoogleIdToken(
+        idToken: String,
+        rememberMe: Boolean,
+        onResult: (Boolean, Boolean, String?) -> Unit
+    ) {
+        viewModelScope.launch {
+            try {
+                val user = repository.signInWithGoogleIdToken(idToken)
+                repository.setSession(
+                    loggedIn = true,
+                    email = user.email.orEmpty(),
+                    rememberMe = rememberMe
+                )
+                _isEmailVerified.value = user.isEmailVerified
+                _firestoreError.value = null
+                onResult(true, user.isEmailVerified, null)
+            } catch (e: Exception) {
+                val formatted = formatFirebaseError(e)
+                _firestoreError.value = formatted
+                onResult(false, false, formatted)
+            }
         }
     }
 
@@ -420,6 +643,9 @@ class LinkuppViewModel(application: Application) : AndroidViewModel(application)
 
     fun logout() {
         _firestoreError.value = null
+        _optimisticMessages.value = emptyList()
+        _activeConversationId.value = null
+        _selectedConversationFallback.value = null
         viewModelScope.launch { repository.logout() }
     }
 

@@ -16,9 +16,11 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.ime
 import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
@@ -46,6 +48,7 @@ import androidx.compose.material.icons.outlined.Delete
 import androidx.compose.material.icons.outlined.Keyboard
 import androidx.compose.material.icons.outlined.Mic
 import androidx.compose.material.icons.outlined.PushPin
+import androidx.compose.material.icons.outlined.Schedule
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
@@ -54,6 +57,7 @@ import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.OutlinedTextFieldDefaults
+import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
@@ -69,6 +73,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
@@ -82,10 +87,27 @@ import com.example.ui.theme.LocalLinkuppColors
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 
+private val OutgoingBubbleShape = RoundedCornerShape(
+    topStart = 20.dp,
+    topEnd = 6.dp,
+    bottomEnd = 20.dp,
+    bottomStart = 20.dp
+)
+
+private val IncomingBubbleShape = RoundedCornerShape(
+    topStart = 6.dp,
+    topEnd = 20.dp,
+    bottomEnd = 20.dp,
+    bottomStart = 20.dp
+)
+
+private val QuickSmartReplies = listOf("Lock 915 MHz", "Verify keys", "Copy that ✓")
+
 @Composable
 fun ActiveChatScreen(
     conversation: ConversationEntity,
     messages: List<ChatMessageEntity>,
+    sendingMessageIds: Set<Long> = emptySet(),
     onBack: () -> Unit,
     onStartVoiceCall: () -> Unit,
     onStartVideoCall: () -> Unit,
@@ -97,9 +119,10 @@ fun ActiveChatScreen(
     val fontScale = LocalChatFontScale.current
     val listState = rememberLazyListState()
     val scope = rememberCoroutineScope()
+    val imeBottomPx = WindowInsets.ime.getBottom(LocalDensity.current)
 
     var composerText by remember { mutableStateOf("") }
-    var isVoiceRecordingBar by remember { mutableStateOf(true) }
+    var isVoiceRecordingBar by remember { mutableStateOf(false) }
     var recordSeconds by remember { mutableIntStateOf(14) }
     var playingVoiceMessageId by remember { mutableStateOf<Long?>(null) }
     var showAiSummaryDialog by remember { mutableStateOf(false) }
@@ -114,17 +137,24 @@ fun ActiveChatScreen(
         }
     }
 
-    LaunchedEffect(messages.size) {
+    LaunchedEffect(messages.size, messages.lastOrNull()?.id) {
         if (messages.isNotEmpty()) {
             listState.animateScrollToItem(messages.lastIndex)
         }
     }
 
-    Column(
-        modifier = Modifier
-            .fillMaxSize()
-            .background(colors.background)
-    ) {
+    LaunchedEffect(imeBottomPx) {
+        if (imeBottomPx > 0 && messages.isNotEmpty()) {
+            listState.animateScrollToItem(messages.lastIndex)
+        }
+    }
+
+    Scaffold(
+        containerColor = colors.background,
+        contentWindowInsets = WindowInsets(0, 0, 0, 0),
+        modifier = Modifier.fillMaxSize(),
+        topBar = {
+            Column(modifier = Modifier.fillMaxWidth()) {
         // Topbar
         Surface(
             color = colors.glassCard.copy(alpha = if (colors.isDark) 0.88f else 0.96f),
@@ -322,42 +352,60 @@ fun ActiveChatScreen(
                 }
             }
         }
-
-        // Message Thread
-        LazyColumn(
-            state = listState,
-            modifier = Modifier
-                .weight(1f)
-                .fillMaxWidth(),
-            contentPadding = PaddingValues(horizontal = 16.dp, vertical = 14.dp),
-            verticalArrangement = Arrangement.spacedBy(12.dp)
-        ) {
-            items(messages, key = { it.id }) { msg ->
-                MessageBubbleItem(
-                    message = msg,
-                    fontScale = fontScale,
-                    isPlaying = playingVoiceMessageId == msg.id,
-                    onTogglePlayVoice = {
-                        playingVoiceMessageId = if (playingVoiceMessageId == msg.id) null else msg.id
-                    },
-                    onTapReaction = { emoji -> onReactMessage(msg, emoji) }
-                )
             }
         }
-
-        // Footer: AI Smart Replies + Voice Recording Bar or Text Input
-        Surface(
-            color = colors.glassCard.copy(alpha = if (colors.isDark) 0.92f else 0.98f),
-            border = BorderStroke(1.dp, colors.borderSubtle),
-            modifier = Modifier.fillMaxWidth()
+    ) { innerPadding ->
+        Column(
+            modifier = Modifier
+                .fillMaxSize()
+                .padding(innerPadding)
+                .navigationBarsPadding()
+                .imePadding()
         ) {
-            Column(
+            // Message Thread
+            LazyColumn(
+                state = listState,
+                reverseLayout = false,
                 modifier = Modifier
-                    .navigationBarsPadding()
-                    .imePadding()
-                    .padding(horizontal = 16.dp, vertical = 10.dp),
-                verticalArrangement = Arrangement.spacedBy(8.dp)
+                    .weight(1f)
+                    .fillMaxWidth(),
+                contentPadding = PaddingValues(horizontal = 16.dp, vertical = 14.dp),
+                verticalArrangement = Arrangement.spacedBy(12.dp)
             ) {
+                items(
+                    items = messages,
+                    key = { it.id },
+                    contentType = { msg ->
+                        when {
+                            msg.isVoiceNote -> "voice_note"
+                            msg.isOutgoing -> "outgoing_text"
+                            else -> "incoming_text"
+                        }
+                    }
+                ) { msg ->
+                    MessageBubbleItem(
+                        message = msg,
+                        fontScale = fontScale,
+                        isSending = msg.id in sendingMessageIds,
+                        isPlaying = playingVoiceMessageId == msg.id,
+                        onTogglePlayVoice = {
+                            playingVoiceMessageId = if (playingVoiceMessageId == msg.id) null else msg.id
+                        },
+                        onTapReaction = { emoji -> onReactMessage(msg, emoji) }
+                    )
+                }
+            }
+
+            // Footer: AI Smart Replies + Voice Recording Bar or Text Input
+            Surface(
+                color = colors.glassCard.copy(alpha = if (colors.isDark) 0.92f else 0.98f),
+                border = BorderStroke(1.dp, colors.borderSubtle),
+                modifier = Modifier.fillMaxWidth()
+            ) {
+                Column(
+                    modifier = Modifier.padding(horizontal = 16.dp, vertical = 10.dp),
+                    verticalArrangement = Arrangement.spacedBy(8.dp)
+                ) {
                 // AI Smart Replies
                 Row(
                     modifier = Modifier
@@ -372,7 +420,7 @@ fun ActiveChatScreen(
                         tint = colors.accent,
                         modifier = Modifier.size(14.dp)
                     )
-                    listOf("Lock 915 MHz", "Verify keys", "Copy that ✓").forEach { reply ->
+                    QuickSmartReplies.forEach { reply ->
                         Surface(
                             shape = RoundedCornerShape(999.dp),
                             color = colors.surfaceHigh.copy(alpha = 0.85f),
@@ -485,6 +533,7 @@ fun ActiveChatScreen(
                 }
             }
         }
+        }
     }
 
     if (showAiSummaryDialog) {
@@ -543,15 +592,22 @@ fun ActiveChatScreen(
 private fun MessageBubbleItem(
     message: ChatMessageEntity,
     fontScale: Float,
+    isSending: Boolean,
     isPlaying: Boolean,
     onTogglePlayVoice: () -> Unit,
     onTapReaction: (String) -> Unit
 ) {
     val colors = LocalLinkuppColors.current
-    val bodyStyle = MaterialTheme.typography.bodyMedium.copy(
-        fontSize = (14f * fontScale).sp,
-        lineHeight = (20f * fontScale).sp
-    )
+    val baseBodyStyle = MaterialTheme.typography.bodyMedium
+    val bodyStyle = remember(fontScale, baseBodyStyle) {
+        baseBodyStyle.copy(
+            fontSize = (14f * fontScale).sp,
+            lineHeight = (20f * fontScale).sp
+        )
+    }
+    val outgoingBrush = remember(colors.primaryContainer, colors.primary) {
+        Brush.horizontalGradient(listOf(colors.primaryContainer, colors.primary))
+    }
 
     Column(
         modifier = Modifier.fillMaxWidth(),
@@ -559,20 +615,14 @@ private fun MessageBubbleItem(
         verticalArrangement = Arrangement.spacedBy(4.dp)
     ) {
         if (message.isOutgoing) {
-            val bubbleShape = RoundedCornerShape(
-                topStart = 20.dp,
-                topEnd = 6.dp,
-                bottomEnd = 20.dp,
-                bottomStart = 20.dp
-            )
             Box(
                 modifier = Modifier
                     .widthIn(max = 300.dp)
                     .background(
-                        brush = Brush.horizontalGradient(listOf(colors.primaryContainer, colors.primary)),
-                        shape = bubbleShape
+                        brush = outgoingBrush,
+                        shape = OutgoingBubbleShape
                     )
-                    .border(1.dp, colors.accent.copy(alpha = 0.30f), bubbleShape)
+                    .border(1.dp, colors.accent.copy(alpha = 0.30f), OutgoingBubbleShape)
                     .padding(12.dp)
             ) {
                 Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
@@ -597,28 +647,22 @@ private fun MessageBubbleItem(
                         horizontalArrangement = Arrangement.spacedBy(4.dp)
                     ) {
                         Text(
-                            text = message.timestampLabel,
+                            text = if (isSending) "Sending..." else message.timestampLabel,
                             style = MaterialTheme.typography.bodySmall,
                             color = colors.onPrimary.copy(alpha = 0.82f)
                         )
                         Icon(
-                            imageVector = Icons.Filled.DoneAll,
-                            contentDescription = "Read",
-                            tint = colors.accent,
+                            imageVector = if (isSending) Icons.Outlined.Schedule else Icons.Filled.DoneAll,
+                            contentDescription = if (isSending) "Sending" else "Encrypted and sent",
+                            tint = if (isSending) colors.onPrimary.copy(alpha = 0.72f) else colors.accent,
                             modifier = Modifier.size(14.dp)
                         )
                     }
                 }
             }
         } else {
-            val bubbleShape = RoundedCornerShape(
-                topStart = 6.dp,
-                topEnd = 20.dp,
-                bottomEnd = 20.dp,
-                bottomStart = 20.dp
-            )
             Surface(
-                shape = bubbleShape,
+                shape = IncomingBubbleShape,
                 color = colors.glassCard.copy(alpha = if (colors.isDark) 0.85f else 1f),
                 border = BorderStroke(1.dp, colors.borderSubtle),
                 modifier = Modifier.widthIn(max = 300.dp)
@@ -676,9 +720,11 @@ private fun MessageBubbleItem(
             }
 
             if (message.reactionsEncoded.isNotBlank()) {
-                val reactionPairs = message.reactionsEncoded.split(",").mapNotNull { part ->
-                    val kv = part.split(":")
-                    if (kv.size == 2) kv[0] to (kv[1].toIntOrNull() ?: 1) else null
+                val reactionPairs = remember(message.reactionsEncoded) {
+                    message.reactionsEncoded.split(",").mapNotNull { part ->
+                        val kv = part.split(":")
+                        if (kv.size == 2) kv[0] to (kv[1].toIntOrNull() ?: 1) else null
+                    }
                 }
                 Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                     reactionPairs.forEach { (emoji, count) ->

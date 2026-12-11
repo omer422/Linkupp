@@ -228,14 +228,18 @@ fun ChatsListScreen(
             contentPadding = PaddingValues(horizontal = 12.dp, vertical = 12.dp),
             verticalArrangement = Arrangement.spacedBy(8.dp)
         ) {
-            items(filtered, key = { it.id }) { conv ->
+            items(
+                items = filtered,
+                key = { it.id },
+                contentType = { "conversation" }
+            ) { conv ->
                 ConversationRow(
                     conversation = conv,
                     onClick = { onOpenConversation(conv.id) }
                 )
             }
             if (filtered.isEmpty()) {
-                item {
+                item(key = "empty_chats", contentType = "empty") {
                     Box(
                         modifier = Modifier
                             .fillMaxWidth()
@@ -243,7 +247,11 @@ fun ChatsListScreen(
                         contentAlignment = Alignment.Center
                     ) {
                         Text(
-                            text = "No matching conversations",
+                            text = if (searchQuery.isBlank() && selectedFilter == ChatFilter.ALL) {
+                                "No encrypted chats yet. Tap compose or add a contact."
+                            } else {
+                                "No matching conversations"
+                            },
                             style = MaterialTheme.typography.bodyMedium,
                             color = colors.onSurfaceVariant
                         )
@@ -267,7 +275,15 @@ fun ChatsListScreen(
             },
             text = {
                 Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                    contacts.filter { !it.isPendingRequest }.forEach { contact ->
+                    val acceptedContacts = contacts.filter { !it.isPendingRequest }
+                    if (acceptedContacts.isEmpty()) {
+                        Text(
+                            text = "No accepted contacts yet. Search and add peers in the Contacts tab.",
+                            style = MaterialTheme.typography.bodyMedium,
+                            color = colors.onSurfaceVariant
+                        )
+                    }
+                    acceptedContacts.forEach { contact ->
                         Surface(
                             shape = RoundedCornerShape(12.dp),
                             color = colors.surfaceHigh,

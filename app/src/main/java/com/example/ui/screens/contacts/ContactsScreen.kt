@@ -24,6 +24,7 @@ import androidx.compose.material.icons.outlined.Call
 import androidx.compose.material.icons.outlined.ChatBubbleOutline
 import androidx.compose.material.icons.outlined.Close
 import androidx.compose.material.icons.outlined.Search
+import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
@@ -42,6 +43,9 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import com.example.data.ContactRelationStatus
+import com.example.data.ContactRequestUi
+import com.example.data.UserSearchResultUi
 import com.example.data.local.ContactEntity
 import com.example.ui.components.LinkuppAvatar
 import com.example.ui.theme.LinkuppMonoSmall
@@ -50,28 +54,23 @@ import com.example.ui.theme.LocalLinkuppColors
 @Composable
 fun ContactsScreen(
     contacts: List<ContactEntity>,
-    onAcceptRequest: (String) -> Unit,
+    incomingRequests: List<ContactRequestUi>,
+    searchResults: List<UserSearchResultUi>,
+    isSearching: Boolean,
+    onSearchQueryChange: (String) -> Unit,
+    onSendRequest: (UserSearchResultUi) -> Unit,
+    onAcceptRequest: (ContactRequestUi) -> Unit,
     onDeclineRequest: (String) -> Unit,
-    onAddContact: (String) -> Unit,
     onOpenChat: (ContactEntity) -> Unit,
     onCallContact: (ContactEntity) -> Unit,
     modifier: Modifier = Modifier
 ) {
     val colors = LocalLinkuppColors.current
-    var searchQuery by remember { mutableStateOf("sora") }
+    var searchQuery by remember { mutableStateOf("") }
 
-    val pendingRequests = remember(contacts) { contacts.filter { it.isPendingRequest } }
     val addedContacts = remember(contacts) { contacts.filter { it.isAdded && !it.isPendingRequest } }
-    val searchCandidates = remember(contacts, searchQuery) {
-        if (searchQuery.isBlank()) emptyList()
-        else contacts.filter {
-            !it.isAdded && !it.isPendingRequest &&
-                (it.name.contains(searchQuery, ignoreCase = true) ||
-                    it.handle.contains(searchQuery, ignoreCase = true))
-        }
-    }
     val filteredAdded = remember(addedContacts, searchQuery) {
-        if (searchQuery.isBlank() || searchCandidates.isNotEmpty()) addedContacts
+        if (searchQuery.isBlank()) addedContacts
         else addedContacts.filter {
             it.name.contains(searchQuery, ignoreCase = true) ||
                 it.handle.contains(searchQuery, ignoreCase = true)
@@ -111,7 +110,7 @@ fun ContactsScreen(
                         border = BorderStroke(1.dp, colors.meshEmerald.copy(alpha = 0.30f))
                     ) {
                         Text(
-                            text = "${addedContacts.size + 11} Peers",
+                            text = "${addedContacts.size} Peers",
                             style = LinkuppMonoSmall,
                             color = colors.onTertiaryContainer,
                             modifier = Modifier.padding(horizontal = 10.dp, vertical = 4.dp)
@@ -121,10 +120,13 @@ fun ContactsScreen(
 
                 OutlinedTextField(
                     value = searchQuery,
-                    onValueChange = { searchQuery = it },
+                    onValueChange = {
+                        searchQuery = it
+                        onSearchQueryChange(it)
+                    },
                     placeholder = {
                         Text(
-                            text = "Search contacts or find users...",
+                            text = "Search users by username or email...",
                             style = MaterialTheme.typography.bodyMedium,
                             color = colors.onSurfaceVariant.copy(alpha = 0.65f)
                         )
@@ -138,8 +140,19 @@ fun ContactsScreen(
                         )
                     },
                     trailingIcon = {
-                        if (searchQuery.isNotEmpty()) {
-                            IconButton(onClick = { searchQuery = "" }) {
+                        if (isSearching) {
+                            CircularProgressIndicator(
+                                modifier = Modifier.size(16.dp),
+                                strokeWidth = 2.dp,
+                                color = colors.accent
+                            )
+                        } else if (searchQuery.isNotEmpty()) {
+                            IconButton(
+                                onClick = {
+                                    searchQuery = ""
+                                    onSearchQueryChange("")
+                                }
+                            ) {
                                 Icon(
                                     imageVector = Icons.Outlined.Close,
                                     contentDescription = "Clear search",
@@ -164,67 +177,132 @@ fun ContactsScreen(
                         .testTag("contacts_search_input")
                 )
 
-                // Floating Search Results matching Contacts__Mobile_.html
-                searchCandidates.forEach { candidate ->
-                    Surface(
-                        shape = RoundedCornerShape(12.dp),
-                        color = colors.glassCard,
-                        border = BorderStroke(1.dp, colors.borderSubtle),
-                        modifier = Modifier.fillMaxWidth()
-                    ) {
-                        Row(
-                            modifier = Modifier.padding(10.dp),
-                            verticalAlignment = Alignment.CenterVertically,
-                            horizontalArrangement = Arrangement.SpaceBetween
-                        ) {
-                            Row(
-                                modifier = Modifier.weight(1f),
-                                verticalAlignment = Alignment.CenterVertically,
-                                horizontalArrangement = Arrangement.spacedBy(10.dp)
-                            ) {
-                                Box(
-                                    modifier = Modifier
-                                        .size(36.dp)
-                                        .background(colors.primaryContainer.copy(alpha = 0.65f), CircleShape)
-                                        .border(1.dp, colors.accent.copy(alpha = 0.35f), CircleShape),
-                                    contentAlignment = Alignment.Center
-                                ) {
-                                    Text(
-                                        text = candidate.initials,
-                                        style = MaterialTheme.typography.titleMedium,
-                                        color = colors.accent
-                                    )
-                                }
-                                Column {
-                                    Text(
-                                        text = candidate.name,
-                                        style = MaterialTheme.typography.labelMedium,
-                                        color = colors.onSurface
-                                    )
-                                    Text(
-                                        text = candidate.handle,
-                                        style = LinkuppMonoSmall,
-                                        color = colors.onSurfaceVariant
-                                    )
-                                }
-                            }
+                // Live Firestore User Search Results
+                if (searchQuery.isNotBlank()) {
+                    if (!isSearching && searchResults.isEmpty()) {
+                        Text(
+                            text = "No users found matching \"${searchQuery.trim()}\"",
+                            style = MaterialTheme.typography.bodySmall,
+                            color = colors.onSurfaceVariant,
+                            modifier = Modifier.padding(horizontal = 4.dp)
+                        )
+                    } else {
+                        searchResults.take(5).forEach { candidate ->
                             Surface(
-                                shape = RoundedCornerShape(10.dp),
-                                color = colors.primary,
-                                modifier = Modifier
-                                    .clip(RoundedCornerShape(10.dp))
-                                    .clickable {
-                                        onAddContact(candidate.id)
-                                        searchQuery = ""
-                                    }
-                                    .testTag("add_contact_${candidate.id}")
+                                shape = RoundedCornerShape(12.dp),
+                                color = colors.glassCard,
+                                border = BorderStroke(1.dp, colors.borderSubtle),
+                                modifier = Modifier.fillMaxWidth()
                             ) {
-                                Text(
-                                    text = "Add",
-                                    style = MaterialTheme.typography.labelMedium,
-                                    color = colors.onPrimary,
-                                    modifier = Modifier.padding(horizontal = 14.dp, vertical = 6.dp)
-                                )
+                                Row(
+                                    modifier = Modifier.padding(10.dp),
+                                    verticalAlignment = Alignment.CenterVertically,
+                                    horizontalArrangement = Arrangement.SpaceBetween
+                                ) {
+                                    Row(
+                                        modifier = Modifier.weight(1f),
+                                        verticalAlignment = Alignment.CenterVertically,
+                                        horizontalArrangement = Arrangement.spacedBy(10.dp)
+                                    ) {
+                                        Box(
+                                            modifier = Modifier
+                                                .size(36.dp)
+                                                .background(colors.primaryContainer.copy(alpha = 0.65f), CircleShape)
+                                                .border(1.dp, colors.accent.copy(alpha = 0.35f), CircleShape),
+                                            contentAlignment = Alignment.Center
+                                        ) {
+                                            Text(
+                                                text = candidate.initials,
+                                                style = MaterialTheme.typography.titleMedium,
+                                                color = colors.accent
+                                            )
+                                        }
+                                        Column(modifier = Modifier.weight(1f)) {
+                                            Text(
+                                                text = candidate.username,
+                                                style = MaterialTheme.typography.labelMedium,
+                                                color = colors.onSurface,
+                                                maxLines = 1,
+                                                overflow = TextOverflow.Ellipsis
+                                            )
+                                            Text(
+                                                text = candidate.email,
+                                                style = LinkuppMonoSmall,
+                                                color = colors.onSurfaceVariant,
+                                                maxLines = 1,
+                                                overflow = TextOverflow.Ellipsis
+                                            )
+                                        }
+                                    }
+
+                                    when (candidate.relationStatus) {
+                                        ContactRelationStatus.NONE -> {
+                                            Surface(
+                                                shape = RoundedCornerShape(10.dp),
+                                                color = colors.primary,
+                                                modifier = Modifier
+                                                    .clip(RoundedCornerShape(10.dp))
+                                                    .clickable { onSendRequest(candidate) }
+                                                    .testTag("add_contact_${candidate.uid}")
+                                            ) {
+                                                Text(
+                                                    text = "Add",
+                                                    style = MaterialTheme.typography.labelMedium,
+                                                    color = colors.onPrimary,
+                                                    modifier = Modifier.padding(horizontal = 14.dp, vertical = 6.dp)
+                                                )
+                                            }
+                                        }
+                                        ContactRelationStatus.REQUEST_SENT -> {
+                                            Surface(
+                                                shape = RoundedCornerShape(10.dp),
+                                                color = colors.surfaceHigh,
+                                                border = BorderStroke(1.dp, colors.borderSubtle)
+                                            ) {
+                                                Text(
+                                                    text = "Requested",
+                                                    style = MaterialTheme.typography.labelMedium,
+                                                    color = colors.onSurfaceVariant,
+                                                    modifier = Modifier.padding(horizontal = 12.dp, vertical = 6.dp)
+                                                )
+                                            }
+                                        }
+                                        ContactRelationStatus.REQUEST_RECEIVED -> {
+                                            val matchingReq = incomingRequests.firstOrNull { it.fromUserId == candidate.uid }
+                                            Surface(
+                                                shape = RoundedCornerShape(10.dp),
+                                                color = colors.meshEmerald.copy(alpha = 0.2f),
+                                                border = BorderStroke(1.dp, colors.meshEmerald.copy(alpha = 0.45f)),
+                                                modifier = Modifier
+                                                    .clip(RoundedCornerShape(10.dp))
+                                                    .clickable(enabled = matchingReq != null) {
+                                                        matchingReq?.let(onAcceptRequest)
+                                                    }
+                                            ) {
+                                                Text(
+                                                    text = "Allow",
+                                                    style = MaterialTheme.typography.labelMedium,
+                                                    color = colors.onTertiaryContainer,
+                                                    modifier = Modifier.padding(horizontal = 14.dp, vertical = 6.dp)
+                                                )
+                                            }
+                                        }
+                                        ContactRelationStatus.ADDED -> {
+                                            Surface(
+                                                shape = RoundedCornerShape(10.dp),
+                                                color = colors.meshEmerald.copy(alpha = 0.14f),
+                                                border = BorderStroke(1.dp, colors.meshEmerald.copy(alpha = 0.35f))
+                                            ) {
+                                                Text(
+                                                    text = "Added",
+                                                    style = MaterialTheme.typography.labelMedium,
+                                                    color = colors.meshEmerald,
+                                                    modifier = Modifier.padding(horizontal = 12.dp, vertical = 6.dp)
+                                                )
+                                            }
+                                        }
+                                    }
+                                }
                             }
                         }
                     }
@@ -238,16 +316,20 @@ fun ContactsScreen(
             contentPadding = PaddingValues(horizontal = 12.dp, vertical = 14.dp),
             verticalArrangement = Arrangement.spacedBy(12.dp)
         ) {
-            if (pendingRequests.isNotEmpty()) {
-                item {
+            if (incomingRequests.isNotEmpty()) {
+                item(key = "pending_requests_header", contentType = "header") {
                     Text(
-                        text = "Pending Requests (${pendingRequests.size})",
+                        text = "Pending Requests (${incomingRequests.size})",
                         style = MaterialTheme.typography.labelLarge,
                         color = colors.onSurface,
                         modifier = Modifier.padding(horizontal = 4.dp)
                     )
                 }
-                items(pendingRequests, key = { it.id }) { req ->
+                items(
+                    items = incomingRequests,
+                    key = { it.requestId },
+                    contentType = { "incoming_request" }
+                ) { req ->
                     Surface(
                         shape = RoundedCornerShape(16.dp),
                         color = colors.glassCard.copy(alpha = if (colors.isDark) 0.85f else 1f),
@@ -263,19 +345,19 @@ fun ContactsScreen(
                                 horizontalArrangement = Arrangement.spacedBy(12.dp)
                             ) {
                                 LinkuppAvatar(
-                                    imageUrl = req.avatarUrl,
+                                    imageUrl = null,
                                     initials = req.initials,
-                                    contentDescription = req.name,
+                                    contentDescription = req.fromUsername,
                                     size = 42.dp
                                 )
                                 Column {
                                     Text(
-                                        text = req.name,
+                                        text = req.fromUsername,
                                         style = MaterialTheme.typography.labelLarge,
                                         color = colors.onSurface
                                     )
                                     Text(
-                                        text = req.subtitle,
+                                        text = req.fromEmail.ifBlank { "Wants to connect securely" },
                                         style = MaterialTheme.typography.bodySmall,
                                         color = colors.onSurfaceVariant
                                     )
@@ -294,8 +376,8 @@ fun ContactsScreen(
                                         .weight(1f)
                                         .height(38.dp)
                                         .clip(RoundedCornerShape(10.dp))
-                                        .clickable { onAcceptRequest(req.id) }
-                                        .testTag("allow_contact_${req.id}")
+                                        .clickable { onAcceptRequest(req) }
+                                        .testTag("allow_contact_${req.requestId}")
                                 ) {
                                     Box(contentAlignment = Alignment.Center) {
                                         Text(
@@ -313,12 +395,12 @@ fun ContactsScreen(
                                         .weight(1f)
                                         .height(38.dp)
                                         .clip(RoundedCornerShape(10.dp))
-                                        .clickable { onDeclineRequest(req.id) }
-                                        .testTag("disallow_contact_${req.id}")
+                                        .clickable { onDeclineRequest(req.requestId) }
+                                        .testTag("decline_contact_${req.requestId}")
                                 ) {
                                     Box(contentAlignment = Alignment.Center) {
                                         Text(
-                                            text = "Disallow",
+                                            text = "Decline",
                                             style = MaterialTheme.typography.labelMedium,
                                             color = colors.onSurface
                                         )
@@ -330,7 +412,7 @@ fun ContactsScreen(
                 }
             }
 
-            item {
+            item(key = "all_contacts_header", contentType = "header") {
                 Text(
                     text = "All Contacts",
                     style = MaterialTheme.typography.labelLarge,
@@ -339,7 +421,32 @@ fun ContactsScreen(
                 )
             }
 
-            items(filteredAdded, key = { it.id }) { contact ->
+            if (filteredAdded.isEmpty()) {
+                item(key = "empty_contacts", contentType = "empty") {
+                    Box(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .padding(vertical = 36.dp),
+                        contentAlignment = Alignment.Center
+                    ) {
+                        Text(
+                            text = if (searchQuery.isBlank()) {
+                                "No contacts yet. Search by username or email above to connect."
+                            } else {
+                                "No matching contacts"
+                            },
+                            style = MaterialTheme.typography.bodyMedium,
+                            color = colors.onSurfaceVariant
+                        )
+                    }
+                }
+            }
+
+            items(
+                items = filteredAdded,
+                key = { it.id },
+                contentType = { "contact" }
+            ) { contact ->
                 val dotColor = when (contact.statusKind) {
                     "online" -> colors.meshEmerald
                     "away" -> colors.accent
@@ -377,7 +484,7 @@ fun ContactsScreen(
                                     overflow = TextOverflow.Ellipsis
                                 )
                                 Text(
-                                    text = contact.subtitle,
+                                    text = contact.handle,
                                     style = MaterialTheme.typography.bodySmall,
                                     color = colors.onSurfaceVariant,
                                     maxLines = 1,
@@ -394,6 +501,7 @@ fun ContactsScreen(
                                     .size(36.dp)
                                     .clip(RoundedCornerShape(10.dp))
                                     .clickable { onOpenChat(contact) }
+                                    .testTag("open_chat_${contact.id}")
                             ) {
                                 Box(contentAlignment = Alignment.Center) {
                                     Icon(

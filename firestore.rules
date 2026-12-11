@@ -9,6 +9,28 @@ service cloud.firestore {
       return isSignedIn() && request.auth.uid == uid;
     }
 
+    function isThreadParticipant(threadId) {
+      return isSignedIn()
+        && exists(/databases/$(database)/documents/threads/$(threadId))
+        && request.auth.uid in get(/databases/$(database)/documents/threads/$(threadId)).data.participants;
+    }
+
+    function hasValidE2eeMessage(data) {
+      return data.senderId == request.auth.uid
+        && data.isEncrypted == true
+        && !('plaintext' in data)
+        && !('text' in data)
+        && !('body' in data)
+        && data.e2eePayload is map
+        && data.e2eePayload.ct is string
+        && data.e2eePayload.ct.size() > 0
+        && data.e2eePayload.iv is string
+        && data.e2eePayload.iv.size() > 0
+        && data.e2eePayload.senderPub is string
+        && data.e2eePayload.recipientPub is string
+        && !('plaintext' in data.e2eePayload);
+    }
+
     match /users/{userId} {
       allow read, list: if isSignedIn();
       allow write: if isOwner(userId);
@@ -19,28 +41,53 @@ service cloud.firestore {
       allow write: if isOwner(userId);
     }
 
-    match /threads/{threadId} {
-      allow read, list, write: if isSignedIn();
-
-      match /messages/{messageId} {
-        allow read, list: if isSignedIn();
-        allow create: if isSignedIn() && request.resource.data.senderId == request.auth.uid;
-        allow update, delete: if isSignedIn();
-      }
-    }
-
-    match /conversations/{conversationId} {
-      allow read, list, write: if isSignedIn();
-
-      match /messages/{messageId} {
-        allow read, list: if isSignedIn();
-        allow create: if isSignedIn() && request.resource.data.senderId == request.auth.uid;
-        allow update, delete: if isSignedIn();
-      }
-    }
-
     match /contact_requests/{reqId} {
-      allow read, list, write: if isSignedIn();
+      allow read, list: if isSignedIn()
+        && (resource.data.fromUserId == request.auth.uid || resource.data.toUserId == request.auth.uid);
+      allow create: if isSignedIn()
+        && request.resource.data.fromUserId == request.auth.uid
+        && request.resource.data.toUserId != request.auth.uid
+        && request.resource.data.status == 'pending';
+      allow update: if isSignedIn()
+        && (resource.data.toUserId == request.auth.uid || resource.data.fromUserId == request.auth.uid);
+      allow delete: if isSignedIn()
+        && (resource.data.toUserId == request.auth.uid || resource.data.fromUserId == request.auth.uid);
+    }
+
+    match /contacts/{userId}/list/{peerId} {
+      allow read, list: if isOwner(userId);
+      allow write: if isOwner(userId) || (
+        isSignedIn()
+        && request.auth.uid == peerId
+        && exists(/databases/$(database)/documents/contact_requests/$(userId + '_' + request.auth.uid))
+        && get(/databases/$(database)/documents/contact_requests/$(userId + '_' + request.auth.uid)).data.status == 'pending'
+      );
+    }
+
+    match /threads/{threadId} {
+      allow get: if isSignedIn()
+        && (resource == null || request.auth.uid in resource.data.participants);
+      allow list: if isSignedIn()
+        && request.auth.uid in resource.data.participants;
+      allow create: if isSignedIn()
+        && request.auth.uid in request.resource.data.participants
+        && request.resource.data.participants is list
+        && request.resource.data.participants.size() == 2
+        && !('plaintext' in request.resource.data)
+        && !('body' in request.resource.data)
+        && !('text' in request.resource.data);
+      allow update: if isSignedIn()
+        && request.auth.uid in resource.data.participants
+        && request.resource.data.participants == resource.data.participants
+        && !('plaintext' in request.resource.data)
+        && !('body' in request.resource.data)
+        && !('text' in request.resource.data);
+
+      match /messages/{messageId} {
+        allow read, list: if isThreadParticipant(threadId);
+        allow create: if isThreadParticipant(threadId) && hasValidE2eeMessage(request.resource.data);
+        allow update, delete: if false;
+      }
     }
 
     match /statuses/{statusId} {
