@@ -1,0 +1,56 @@
+{
+  "entities": {
+    "Conversation": {
+      "title": "Conversation",
+      "description": "Encrypted conversation between peers",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "title": { "type": "string" },
+        "initials": { "type": "string" },
+        "avatarUrl": { "type": "string" },
+        "lastMessagePreview": { "type": "string" },
+        "lastMessageTime": { "type": "string" },
+        "unreadCount": { "type": "integer" },
+        "isOnline": { "type": "boolean" },
+        "isMeshGroup": { "type": "boolean" },
+        "isChannel": { "type": "boolean" },
+        "pinnedMessage": { "type": "string" },
+        "participants": { "type": "array", "items": { "type": "string" } },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "title", "participants"]
+    },
+    "Message": {
+      "title": "Message",
+      "description": "E2EE encrypted chat message",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "conversationId": { "type": "string" },
+        "sender": { "type": "string" },
+        "senderId": { "type": "string" },
+        "body": { "type": "string" },
+        "ciphertext": { "type": "string" },
+        "iv": { "type": "string" },
+        "isOutgoing": { "type": "boolean" },
+        "timestamp": { "type": "string" },
+        "isVoiceNote": { "type": "boolean" },
+        "voiceDuration": { "type": "string" },
+        "reactions": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "conversationId", "senderId", "ciphertext"]
+    }
+  },
+  "firestore": {
+    "/conversations/{conversationId}": {
+      "schema": "Conversation",
+      "description": "Global encrypted conversation rooms"
+    },
+    "/conversations/{conversationId}/messages/{messageId}": {
+      "schema": "Message",
+      "description": "E2EE messages in conversation"
+    }
+  }
+}

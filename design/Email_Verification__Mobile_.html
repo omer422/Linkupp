@@ -1,0 +1,207 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Linkupp — Email Verification (Mobile)</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="82e1e13270d01924===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'obsidian-bg': '#060B17',
+        'glass-card': '#0D162A',
+        'electric-blue': '#1877F2',
+        'cyan-highlight': '#00D2FF',
+        'mesh-emerald': '#10B981',
+        'official-gold': '#F59E0B',
+        'ptt-purple': '#7C3AED',
+        'sos-red': '#EF4444',
+        'sos-red-deep': '#B91C1C',
+        'light-canvas': '#F4F6FB',
+        'light-card': '#FFFFFF',
+        'light-ink': '#0F172A',
+        'light-muted': '#475569',
+        'light-border': '#CBD5E1',
+        'crisp-white': '#F8FAFC',
+        'muted-slate': '#94A3B8',
+        'surface': '#060B17',
+        'on-surface': '#F8FAFC',
+        'on-surface-variant': '#94A3B8',
+        'surface-container': '#0D162A',
+        'surface-container-high': '#161B28',
+        'outline': '#414755',
+        'outline-variant': '#2B303E',
+        'primary': '#005BC0',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#002E69',
+        'on-primary-container': '#D8E2FF',
+        'secondary': '#00D2FF',
+        'on-secondary': '#001F28',
+        'tertiary': '#10B981',
+        'on-tertiary': '#002113',
+        'tertiary-container': '#003824',
+        'on-tertiary-container': '#6FFBBE',
+        'error': '#DD3739',
+        'on-error': '#060606',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '20px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"Red Hat Mono"', 'monospace'],
+        'otp': ['"Plus Jakarta Sans"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '48px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'display-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.4px', fontWeight: '600' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'body-lg': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '500' }],
+        'otp-digit': ['22px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '280ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-enter': 'cubic-bezier(0.16, 1, 0.3, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Plus+Jakarta+Sans:wght@500;600;700&amp;family=Red+Hat+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-obsidian-bg text-on-surface font-body antialiased selection:bg-electric-blue/30 selection:text-on-surface">
+  <main class="min-h-screen w-full relative overflow-hidden flex flex-col items-center justify-center p-page-margin gap-gutter-lg">
+    <!-- Subtle radial ambient glow -->
+    <div class="pointer-events-none absolute inset-0 flex items-center justify-center" aria-hidden="true">
+      <div class="w-80 h-80 rounded-full bg-electric-blue/15 blur-3xl"></div>
+      <div class="w-56 h-56 rounded-full bg-cyan-highlight/10 blur-3xl -ml-16"></div>
+    </div>
+
+    <!-- Brand header -->
+    <header class="relative z-10 flex items-center gap-gutter-md">
+      <svg class="w-8 h-8" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Linkupp monogram">
+        <defs>
+          <linearGradient id="lBubbleCyanOtpMob" x1="16" y1="8" x2="40" y2="36" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#00D2FF"></stop>
+            <stop offset="100%" stop-color="#1877F2"></stop>
+          </linearGradient>
+        </defs>
+        <path d="M12 10C10.3431 10 9 11.3431 9 13V31C9 32.6569 10.3431 34 12 34H15L12 39L19.5 34H29C30.6569 34 32 32.6569 32 31V27" stroke="#F8FAFC" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"></path>
+        <path d="M16 16V27H25" stroke="#F8FAFC" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"></path>
+        <path d="M22 14C22 11.7909 23.7909 10 26 10H36C37.6569 10 39 11.3431 39 13V28C39 29.6569 37.6569 31 36 31H33L36 36L28.5 31H26" stroke="url(#lBubbleCyanOtpMob)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"></path>
+      </svg>
+      <div class="flex flex-col">
+        <span data-design-text-token="title-md" class="font-headline text-title-md text-on-surface leading-tight">Linkupp</span>
+        <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Connect freely. Chat privately.</span>
+      </div>
+    </header>
+
+    <!-- Centered glassmorphic card -->
+    <!-- COMPONENT: card-action -->
+    <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="relative z-10 w-full rounded-xl bg-glass-card/80 backdrop-blur-xl border border-on-surface/10 p-gutter-xl shadow-2xl shadow-obsidian-bg/80 flex flex-col gap-gutter-lg">
+      <header class="flex flex-col gap-gutter-xs">
+        <h1 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Verify your email</h1>
+        <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant text-pretty">Enter the 6-digit security code to activate your encrypted session.</p>
+      </header>
+
+      <!-- Delivery notice banner -->
+      <div role="status" class="flex items-start gap-gutter-md p-gutter-md rounded-md bg-primary-container/40 border border-electric-blue/30">
+        <span class="material-symbols-outlined text-[20px] text-cyan-highlight shrink-0 mt-0.5" aria-hidden="true">mark_email_read</span>
+        <div class="flex flex-col gap-gutter-xs">
+          <span data-design-text-token="label-md" class="font-label text-label-md text-on-primary-container">Verification code dispatched</span>
+          <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Sent to <strong class="font-medium text-on-surface">elena@linkupp.im</strong>. Expires in <span class="font-mono tabular-nums text-cyan-highlight">09:42</span>.</span>
+        </div>
+      </div>
+
+      <!-- 6-digit verification code entry -->
+      <form class="flex flex-col gap-gutter-lg" onsubmit="return false;">
+        <div class="flex flex-col gap-gutter-sm">
+          <label data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant">6-digit verification code</label>
+          <div class="grid grid-cols-6 gap-gutter-sm" role="group" aria-label="6-digit verification code">
+            <input type="text" inputmode="numeric" maxlength="1" value="4" aria-label="Digit 1" class="otp-box-mob w-full h-12 text-center rounded-md bg-obsidian-bg/70 border border-cyan-highlight/50 font-otp text-otp-digit tabular-nums text-on-surface focus:border-cyan-highlight focus:ring-1 focus:ring-cyan-highlight focus:outline-none">
+            <input type="text" inputmode="numeric" maxlength="1" value="8" aria-label="Digit 2" class="otp-box-mob w-full h-12 text-center rounded-md bg-obsidian-bg/70 border border-cyan-highlight/50 font-otp text-otp-digit tabular-nums text-on-surface focus:border-cyan-highlight focus:ring-1 focus:ring-cyan-highlight focus:outline-none">
+            <input type="text" inputmode="numeric" maxlength="1" value="2" aria-label="Digit 3" class="otp-box-mob w-full h-12 text-center rounded-md bg-obsidian-bg/70 border border-cyan-highlight/50 font-otp text-otp-digit tabular-nums text-on-surface focus:border-cyan-highlight focus:ring-1 focus:ring-cyan-highlight focus:outline-none">
+            <input type="text" inputmode="numeric" maxlength="1" placeholder="•" aria-label="Digit 4" class="otp-box-mob w-full h-12 text-center rounded-md bg-obsidian-bg/70 border border-on-surface/15 font-otp text-otp-digit tabular-nums text-on-surface placeholder:text-on-surface-variant/40 focus:border-cyan-highlight focus:ring-1 focus:ring-cyan-highlight focus:outline-none">
+            <input type="text" inputmode="numeric" maxlength="1" placeholder="•" aria-label="Digit 5" class="otp-box-mob w-full h-12 text-center rounded-md bg-obsidian-bg/70 border border-on-surface/15 font-otp text-otp-digit tabular-nums text-on-surface placeholder:text-on-surface-variant/40 focus:border-cyan-highlight focus:ring-1 focus:ring-cyan-highlight focus:outline-none">
+            <input type="text" inputmode="numeric" maxlength="1" placeholder="•" aria-label="Digit 6" class="otp-box-mob w-full h-12 text-center rounded-md bg-obsidian-bg/70 border border-on-surface/15 font-otp text-otp-digit tabular-nums text-on-surface placeholder:text-on-surface-variant/40 focus:border-cyan-highlight focus:ring-1 focus:ring-cyan-highlight focus:outline-none">
+          </div>
+        </div>
+
+        <!-- Verify & Enter Linkupp CTA -->
+        <!-- COMPONENT: button-primary -->
+        <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="submit" class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-xl py-gutter-md rounded-md bg-gradient-to-r from-primary-container to-primary border border-cyan-highlight/35 text-on-primary font-label text-label-lg shadow-lg shadow-electric-blue/20 hover:brightness-110 active:scale-[0.99] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-highlight transition-[transform,opacity,filter] duration-state-change ease-state-change">
+          <span data-design-text-token="label-lg">Verify &amp; Enter Linkupp</span>
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
+        </button>
+      </form>
+
+      <!-- Footer links -->
+      <footer class="flex items-center justify-between gap-gutter-md pt-gutter-md border-t border-on-surface/10">
+        <button type="button" class="inline-flex items-center gap-gutter-xs font-label text-label-md text-cyan-highlight hover:underline">
+          <span data-design-text-token="label-md">Resend Code</span>
+          <span class="font-mono text-mono-sm tabular-nums text-on-surface-variant">(00:42)</span>
+        </button>
+        <a href="#" class="inline-flex items-center gap-gutter-xs font-label text-label-md text-on-surface-variant hover:text-on-surface">
+          <span class="material-symbols-outlined text-[16px]" aria-hidden="true">arrow_back</span>
+          <span data-design-text-token="label-md">Back to Log In</span>
+        </a>
+      </footer>
+    </article>
+  </main>
+
+  <script>
+    const mobBoxes = document.querySelectorAll('.otp-box-mob');
+    mobBoxes.forEach((box, idx) => {
+      box.addEventListener('input', () => {
+        if (box.value.length === 1 && idx < mobBoxes.length - 1) {
+          mobBoxes[idx + 1].focus();
+        }
+      });
+      box.addEventListener('keydown', (e) => {
+        if (e.key === 'Backspace' && !box.value && idx > 0) {
+          mobBoxes[idx - 1].focus();
+        }
+      });
+    });
+  </script>
+
+
+</body></html>

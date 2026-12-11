@@ -1,0 +1,205 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Linkupp — Off-Grid Mesh: SOS Beacon (Mobile)</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="82e1e13270d01924===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'obsidian-bg': '#060B17',
+        'glass-card': '#0D162A',
+        'electric-blue': '#1877F2',
+        'cyan-highlight': '#00D2FF',
+        'mesh-emerald': '#10B981',
+        'official-gold': '#F59E0B',
+        'ptt-purple': '#7C3AED',
+        'sos-red': '#EF4444',
+        'sos-red-deep': '#B91C1C',
+        'light-canvas': '#F4F6FB',
+        'light-card': '#FFFFFF',
+        'light-ink': '#0F172A',
+        'light-muted': '#475569',
+        'light-border': '#CBD5E1',
+        'crisp-white': '#F8FAFC',
+        'muted-slate': '#94A3B8',
+        'surface': '#060B17',
+        'on-surface': '#F8FAFC',
+        'on-surface-variant': '#94A3B8',
+        'surface-container': '#0D162A',
+        'surface-container-high': '#161B28',
+        'outline': '#414755',
+        'outline-variant': '#2B303E',
+        'primary': '#005BC0',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#002E69',
+        'on-primary-container': '#D8E2FF',
+        'secondary': '#00D2FF',
+        'on-secondary': '#001F28',
+        'tertiary': '#10B981',
+        'on-tertiary': '#002113',
+        'tertiary-container': '#003824',
+        'on-tertiary-container': '#6FFBBE',
+        'error': '#DD3739',
+        'on-error': '#060606',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '20px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"Red Hat Mono"', 'monospace'],
+        'otp': ['"Plus Jakarta Sans"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '48px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'display-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.4px', fontWeight: '600' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'body-lg': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '500' }],
+        'otp-digit': ['22px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '280ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-enter': 'cubic-bezier(0.16, 1, 0.3, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Plus+Jakarta+Sans:wght@500;600;700&amp;family=Red+Hat+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-obsidian-bg text-on-surface font-body antialiased selection:bg-sos-red/30 selection:text-on-surface overflow-hidden">
+  <div class="h-screen max-h-screen w-full relative overflow-hidden flex flex-col justify-between">
+    <!-- Persistent Mobile Mesh Header -->
+    <header class="p-page-margin pb-gutter-md bg-glass-card/80 backdrop-blur-xl border-b border-on-surface/10 flex flex-col gap-gutter-md">
+      <div class="flex items-center justify-between gap-gutter-sm">
+        <div class="flex items-center gap-gutter-sm min-w-0">
+          <h1 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface truncate">Off-Grid Mesh</h1>
+          <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-tertiary-container border border-mesh-emerald/40 font-mono text-mono-sm text-on-tertiary-container shrink-0">
+            <span class="w-1.5 h-1.5 rounded-full bg-mesh-emerald animate-pulse" aria-hidden="true"></span>
+            <span>ZERO-INTERNET</span>
+          </span>
+        </div>
+        <button type="button" aria-pressed="true" aria-label="Toggle Off-Grid Mesh" class="w-11 h-6 rounded-full bg-mesh-emerald p-0.5 flex items-center justify-end shrink-0">
+          <span class="w-5 h-5 rounded-full bg-obsidian-bg"></span>
+        </button>
+      </div>
+
+      <nav aria-label="Mesh sub-tabs" class="flex items-center gap-gutter-xs overflow-x-auto pb-1">
+        <a href="../mesh-radar-mobile/MeshRadarMobile.html" class="px-gutter-md py-1 rounded-full bg-obsidian-bg/60 border border-on-surface/10 font-label text-label-md text-on-surface-variant shrink-0">Radar &amp; Peers</a>
+        <a href="../mesh-bt-extender-desktop/MeshBtExtenderDesktop.html" class="px-gutter-md py-1 rounded-full bg-obsidian-bg/60 border border-on-surface/10 font-label text-label-md text-on-surface-variant shrink-0">BT Extender</a>
+        <a href="../mesh-sound-p2p-desktop/MeshSoundP2pDesktop.html" class="px-gutter-md py-1 rounded-full bg-obsidian-bg/60 border border-on-surface/10 font-label text-label-md text-on-surface-variant shrink-0">Sound Chirp</a>
+        <a href="../mesh-lora-sos-desktop/MeshLoraSosDesktop.html" class="px-gutter-md py-1 rounded-full bg-obsidian-bg/60 border border-on-surface/10 font-label text-label-md text-on-surface-variant shrink-0">LoRa</a>
+        <a href="../mesh-sos-mobile/MeshSosMobile.html" aria-current="page" class="px-gutter-md py-1 rounded-full bg-sos-red-deep/40 border border-sos-red/60 font-label text-label-md text-on-surface shrink-0">SOS Beacon</a>
+      </nav>
+    </header>
+
+    <!-- Main SOS Emergency Card -->
+    <main class="flex-1 overflow-y-auto px-gutter-md py-gutter-lg flex flex-col gap-gutter-md">
+      <section class="rounded-xl bg-glass-card/90 backdrop-blur-xl border border-sos-red/60 p-gutter-lg flex flex-col gap-gutter-md">
+        <div class="flex items-center justify-between">
+          <div class="flex items-center gap-gutter-sm">
+            <span class="material-symbols-outlined text-[24px] text-sos-red" aria-hidden="true">emergency_share</span>
+            <h2 data-design-text-token="title-md" class="font-headline text-title-md text-on-surface">SOS Emergency Beacon</h2>
+          </div>
+          <span class="px-2.5 py-0.5 rounded-full bg-sos-red text-on-error font-mono text-mono-sm">BEACON ACTIVE</span>
+        </div>
+
+        <div class="rounded-lg bg-sos-red-deep/30 border border-sos-red/60 p-gutter-md flex items-center gap-gutter-sm">
+          <span class="w-2.5 h-2.5 rounded-full bg-sos-red animate-ping shrink-0" aria-hidden="true"></span>
+          <p class="font-body text-body-sm text-on-surface">Acoustic + BLE + local Wi-Fi distress pulses transmitting every 4s</p>
+        </div>
+
+        <div class="flex flex-col gap-gutter-xs">
+          <label for="mob-sos-note" class="font-label text-label-md text-on-surface-variant">Optional Distress Note</label>
+          <input id="mob-sos-note" type="text" value="Need medical kit — North Ridge Trailhead" class="w-full rounded-md bg-obsidian-bg/80 border border-sos-red/40 px-gutter-md py-gutter-sm font-body text-body-md text-on-surface focus:border-cyan-highlight focus:ring-1 focus:ring-cyan-highlight focus:outline-none">
+        </div>
+
+        <button type="button" class="w-full py-gutter-md rounded-md bg-sos-red-deep border border-sos-red font-label text-label-lg text-on-primary flex items-center justify-center gap-gutter-sm">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">sos</span>
+          <span>Broadcast Emergency SOS Beacon</span>
+        </button>
+
+        <button type="button" class="w-full py-gutter-sm rounded-md bg-obsidian-bg/80 border border-on-surface/15 font-label text-label-md text-on-surface">Copy Beacon Code</button>
+      </section>
+
+      <div class="rounded-xl bg-glass-card/70 border border-on-surface/10 p-gutter-md flex items-center justify-between">
+        <div>
+          <p class="font-label text-label-md text-on-surface">Beacon Payload ID</p>
+          <p class="font-mono text-mono-sm text-on-tertiary-container">SOS-LK-8F2A-4401</p>
+        </div>
+        <span class="font-mono text-mono-sm text-on-surface-variant">3 Peers Listening</span>
+      </div>
+    </main>
+
+    <!-- 6-item Mobile Bottom Nav -->
+    <nav aria-label="Mobile navigation" class="bg-glass-card/90 backdrop-blur-xl border-t border-on-surface/10 px-gutter-xs py-gutter-sm grid grid-cols-6 gap-gutter-xs">
+      <a href="../messenger-mobile-chats/MessengerMobileChats.html" class="flex flex-col items-center gap-1 py-1 text-on-surface-variant">
+        <span class="material-symbols-outlined text-[20px]">chat_bubble</span>
+        <span class="font-label text-label-md">Chats</span>
+      </a>
+      <a href="../contacts-mobile/ContactsMobile.html" class="flex flex-col items-center gap-1 py-1 text-on-surface-variant">
+        <span class="material-symbols-outlined text-[20px]">group</span>
+        <span class="font-label text-label-md">Contacts</span>
+      </a>
+      <a href="../calls-mobile/CallsMobile.html" class="flex flex-col items-center gap-1 py-1 text-on-surface-variant">
+        <span class="material-symbols-outlined text-[20px]">call</span>
+        <span class="font-label text-label-md">Calls</span>
+      </a>
+      <a href="../mesh-radar-mobile/MeshRadarMobile.html" aria-current="page" class="relative flex flex-col items-center gap-1 py-1 text-on-tertiary-container">
+        <span class="material-symbols-outlined text-[20px] text-mesh-emerald" style="font-variation-settings: &#39;FILL&#39; 1;">cell_tower</span>
+        <span class="font-label text-label-md">Off-Grid</span>
+        <span class="absolute top-1 right-3 w-1.5 h-1.5 rounded-full bg-mesh-emerald" aria-hidden="true"></span>
+      </a>
+      <a href="../updates-mobile/UpdatesMobile.html" class="flex flex-col items-center gap-1 py-1 text-on-surface-variant">
+        <span class="material-symbols-outlined text-[20px]">stream</span>
+        <span class="font-label text-label-md">Updates</span>
+      </a>
+      <a href="../settings-mobile/SettingsMobile.html" class="flex flex-col items-center gap-1 py-1 text-on-surface-variant">
+        <span class="material-symbols-outlined text-[20px]">settings</span>
+        <span class="font-label text-label-md">Settings</span>
+      </a>
+    </nav>
+  </div>
+
+
+</body></html>

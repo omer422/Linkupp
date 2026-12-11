@@ -1,0 +1,5 @@
+<resources>
+    <string name="app_name">Linkupp</string>
+    <string name="firestore_database_id">(default)</string>
+    <string name="default_web_client_id">617374675690-b6glkga4cr2bentrkrsl2vusp63d4oks.apps.googleusercontent.com</string>
+</resources>

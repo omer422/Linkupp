@@ -1,0 +1,209 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Linkupp — Story Activity &amp; Insights Sheet</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="82e1e13270d01924===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'obsidian-bg': '#060B17',
+        'glass-card': '#0D162A',
+        'electric-blue': '#1877F2',
+        'cyan-highlight': '#00D2FF',
+        'mesh-emerald': '#10B981',
+        'official-gold': '#F59E0B',
+        'ptt-purple': '#7C3AED',
+        'sos-red': '#EF4444',
+        'sos-red-deep': '#B91C1C',
+        'light-canvas': '#F4F6FB',
+        'light-card': '#FFFFFF',
+        'light-ink': '#0F172A',
+        'light-muted': '#475569',
+        'light-border': '#CBD5E1',
+        'crisp-white': '#F8FAFC',
+        'muted-slate': '#94A3B8',
+        'surface': '#060B17',
+        'on-surface': '#F8FAFC',
+        'on-surface-variant': '#94A3B8',
+        'surface-container': '#0D162A',
+        'surface-container-high': '#161B28',
+        'outline': '#414755',
+        'outline-variant': '#2B303E',
+        'primary': '#005BC0',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#002E69',
+        'on-primary-container': '#D8E2FF',
+        'secondary': '#00D2FF',
+        'on-secondary': '#001F28',
+        'tertiary': '#10B981',
+        'on-tertiary': '#002113',
+        'tertiary-container': '#003824',
+        'on-tertiary-container': '#6FFBBE',
+        'error': '#DD3739',
+        'on-error': '#060606',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '20px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"Red Hat Mono"', 'monospace'],
+        'otp': ['"Plus Jakarta Sans"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '48px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'display-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.4px', fontWeight: '600' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'body-lg': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '500' }],
+        'otp-digit': ['22px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '280ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-enter': 'cubic-bezier(0.16, 1, 0.3, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Plus+Jakarta+Sans:wght@500;600;700&amp;family=Red+Hat+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-obsidian-bg text-on-surface font-body antialiased selection:bg-electric-blue/30 selection:text-on-surface overflow-hidden">
+  <main class="h-screen max-h-screen w-full relative overflow-hidden flex flex-col justify-end">
+    <!-- Dimmed Story Viewer Backdrop -->
+    <div class="absolute inset-0 z-0">
+      <img src="https://lh3.googleusercontent.com/aida/ALJJyrADiDcb2smfN5rKJ7Rrt1-sae_uqxV1Sn-hOyEaFczs7xiD_th1wYn3eD4nRI_5ItqzJQg73M8OoKxtPXZZB7-pjWXfGXvViYm43Wbm2Okm_wVWj6XMdxa0TA4WzbFl2BRAlk4u75uaxJ0I3877VxKKGZkWouPsTotrpzichEVd48J5ldra7W1dFy44jVDhdOXowZobfJ6EOEcTPxpWew9YCLwrv5YhkudjSqHmHVpCX794DWEC3hNOVd3O" alt="Dimmed story background" class="w-full h-full object-cover opacity-30" data-stitch-original-src="ac6239c7733c8ff7===../../images/media_architecture.jpg">
+      <div class="absolute inset-0 bg-obsidian-bg/75 backdrop-blur-sm" aria-hidden="true"></div>
+    </div>
+
+    <!-- Frosted-Glass Bottom Sheet -->
+    <section role="dialog" aria-modal="true" aria-label="Story Activity and Insights" class="relative z-10 w-full rounded-t-xl bg-glass-card/95 backdrop-blur-xl border-t border-on-surface/15 p-page-margin pb-gutter-xl shadow-2xl flex flex-col gap-gutter-lg">
+      <!-- Drag Handle + Close -->
+      <div class="relative flex items-center justify-center">
+        <div class="w-10 h-1 rounded-full bg-on-surface/25" aria-hidden="true"></div>
+        <a href="../story-viewer-mobile/StoryViewerMobile.html" aria-label="Back to story" class="absolute right-0 w-7 h-7 rounded-full bg-obsidian-bg/60 border border-on-surface/10 text-on-surface-variant hover:text-on-surface flex items-center justify-center">
+          <span class="material-symbols-outlined text-[16px]">close</span>
+        </a>
+      </div>
+
+      <!-- 3 Segmented Tabs -->
+      <div role="tablist" class="grid grid-cols-3 gap-gutter-xs p-1 rounded-full bg-obsidian-bg/70 border border-on-surface/10">
+        <button id="act-tab-views" type="button" onclick="switchActTab(&#39;views&#39;)" class="py-1.5 px-gutter-sm rounded-full bg-primary-container/70 border border-cyan-highlight/35 font-label text-label-md text-cyan-highlight">Views (24)</button>
+        <button id="act-tab-replies" type="button" onclick="switchActTab(&#39;replies&#39;)" class="py-1.5 px-gutter-sm rounded-full font-label text-label-md text-on-surface-variant hover:text-on-surface">Replies (5)</button>
+        <button id="act-tab-reactions" type="button" onclick="switchActTab(&#39;reactions&#39;)" class="py-1.5 px-gutter-sm rounded-full font-label text-label-md text-on-surface-variant hover:text-on-surface">Reactions (12)</button>
+      </div>
+
+      <!-- Chronological Activity Rows -->
+      <div class="flex flex-col gap-gutter-sm">
+        <!-- Row 1: Reaction -->
+        <div class="rounded-lg bg-obsidian-bg/60 border border-on-surface/10 p-gutter-md flex items-center justify-between gap-gutter-sm">
+          <div class="flex items-center gap-gutter-md min-w-0">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrBTVFsLLjq4TH1vEZyOpXj23qy1uaUSKwDDfS6V53M2xwQyt1ISkUlf1-PQIOaUxjADrQYw6vELWCNIOpPzA2rFgxMwSFO1DmjF9XpF501RSgOkJSivgGTTwTI5abqnacNRbiZZdyitZ7ULyLiQUnbzIec1zJdAeG58XTjjQLE4JLlIaA84qpTdM1DHj6YwIpea3DSt00CkHVtOV3DUHiAH261I4fMdyEEiVuwohHVa3i0jhTO7" alt="Marcus Chen" class="w-10 h-10 rounded-full object-cover shrink-0" data-stitch-original-src="b707360834fee6c9===../../images/avatar_marcus.jpg">
+            <div class="flex flex-col min-w-0">
+              <span class="font-label text-label-lg text-on-surface truncate">Marcus Chen</span>
+              <span class="font-body text-body-sm text-on-surface-variant">4m ago</span>
+            </div>
+          </div>
+          <span class="px-gutter-sm py-1 rounded-full bg-surface-container-high border border-on-surface/10 text-body-md shrink-0">🔥</span>
+        </div>
+
+        <!-- Row 2: Inline Reply Quote Preview -->
+        <div class="rounded-lg bg-obsidian-bg/60 border border-on-surface/10 p-gutter-md flex flex-col gap-gutter-xs">
+          <div class="flex items-center justify-between gap-gutter-sm">
+            <div class="flex items-center gap-gutter-md min-w-0">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrB96zT2H2VMuscg2dGXBlALez8AUPnO2VeS3h-SFQzNyhQkJDVCWV8ekyDVKRUG2D0RelnI0STc4dvhFv7xyZ7ViCUGRc13hdNDEgjMqSO58xgAXgpFB8QubaMDlH76FZdy5KLTkvE6JagVlkv0OcpB2k11HVqc7kOEJAfXOfRcfgX71ZD5a_QzFmbWOwOfyPL8o_2orxU-eFx_Pg-k3F2mpSwOZ5PN9VsARaBQzN2RKecDJw" alt="Aria Takahashi" class="w-10 h-10 rounded-full object-cover shrink-0" data-stitch-original-src="79f620724deb5dbb===../../images/avatar_aria.jpg">
+              <div class="flex flex-col min-w-0">
+                <span class="font-label text-label-lg text-on-surface truncate">Aria Takahashi</span>
+                <span class="font-body text-body-sm text-on-surface-variant">9m ago</span>
+              </div>
+            </div>
+            <span class="px-gutter-sm py-1 rounded-full bg-primary-container/50 border border-cyan-highlight/30 font-mono text-mono-sm text-cyan-highlight shrink-0">Reply</span>
+          </div>
+          <p class="pl-12 font-body text-body-sm text-on-surface-variant italic">&#34;Signal looks super clean from Sector 2!&#34;</p>
+        </div>
+
+        <!-- Row 3: View + Reaction -->
+        <div class="rounded-lg bg-obsidian-bg/60 border border-on-surface/10 p-gutter-md flex items-center justify-between gap-gutter-sm">
+          <div class="flex items-center gap-gutter-md min-w-0">
+            <div class="w-10 h-10 rounded-full bg-surface-container-high border border-on-surface/10 flex items-center justify-center shrink-0">
+              <span class="font-headline text-title-md text-cyan-highlight">DK</span>
+            </div>
+            <div class="flex flex-col min-w-0">
+              <span class="font-label text-label-lg text-on-surface truncate">Devon K.</span>
+              <span class="font-body text-body-sm text-on-surface-variant">14m ago</span>
+            </div>
+          </div>
+          <span class="px-gutter-sm py-1 rounded-full bg-surface-container-high border border-on-surface/10 text-body-md shrink-0">❤️</span>
+        </div>
+
+        <!-- Row 4: View only -->
+        <div class="rounded-lg bg-obsidian-bg/60 border border-on-surface/10 p-gutter-md flex items-center justify-between gap-gutter-sm">
+          <div class="flex items-center gap-gutter-md min-w-0">
+            <div class="w-10 h-10 rounded-full bg-surface-container-high border border-on-surface/10 flex items-center justify-center shrink-0">
+              <span class="font-headline text-title-md text-on-surface-variant">SK</span>
+            </div>
+            <div class="flex flex-col min-w-0">
+              <span class="font-label text-label-lg text-on-surface truncate">Sora Kim</span>
+              <span class="font-body text-body-sm text-on-surface-variant">17m ago</span>
+            </div>
+          </div>
+          <span class="font-mono text-mono-sm text-on-surface-variant">Viewed</span>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    function switchActTab(tab) {
+      ['views', 'replies', 'reactions'].forEach(t => {
+        const el = document.getElementById('act-tab-' + t);
+        if (t === tab) {
+          el.className = 'py-1.5 px-gutter-sm rounded-full bg-primary-container/70 border border-cyan-highlight/35 font-label text-label-md text-cyan-highlight';
+        } else {
+          el.className = 'py-1.5 px-gutter-sm rounded-full font-label text-label-md text-on-surface-variant hover:text-on-surface';
+        }
+      });
+    }
+  </script>
+
+
+</body></html>

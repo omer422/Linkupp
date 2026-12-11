@@ -1,0 +1,203 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Linkupp — Story Viewer (Viewer Mode Mobile)</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="82e1e13270d01924===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'obsidian-bg': '#060B17',
+        'glass-card': '#0D162A',
+        'electric-blue': '#1877F2',
+        'cyan-highlight': '#00D2FF',
+        'mesh-emerald': '#10B981',
+        'official-gold': '#F59E0B',
+        'ptt-purple': '#7C3AED',
+        'sos-red': '#EF4444',
+        'sos-red-deep': '#B91C1C',
+        'light-canvas': '#F4F6FB',
+        'light-card': '#FFFFFF',
+        'light-ink': '#0F172A',
+        'light-muted': '#475569',
+        'light-border': '#CBD5E1',
+        'crisp-white': '#F8FAFC',
+        'muted-slate': '#94A3B8',
+        'surface': '#060B17',
+        'on-surface': '#F8FAFC',
+        'on-surface-variant': '#94A3B8',
+        'surface-container': '#0D162A',
+        'surface-container-high': '#161B28',
+        'outline': '#414755',
+        'outline-variant': '#2B303E',
+        'primary': '#005BC0',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#002E69',
+        'on-primary-container': '#D8E2FF',
+        'secondary': '#00D2FF',
+        'on-secondary': '#001F28',
+        'tertiary': '#10B981',
+        'on-tertiary': '#002113',
+        'tertiary-container': '#003824',
+        'on-tertiary-container': '#6FFBBE',
+        'error': '#DD3739',
+        'on-error': '#060606',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '20px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"Red Hat Mono"', 'monospace'],
+        'otp': ['"Plus Jakarta Sans"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '48px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'display-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.4px', fontWeight: '600' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'body-lg': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '500' }],
+        'otp-digit': ['22px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '280ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-enter': 'cubic-bezier(0.16, 1, 0.3, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Plus+Jakarta+Sans:wght@500;600;700&amp;family=Red+Hat+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-obsidian-bg text-on-surface font-body antialiased selection:bg-electric-blue/30 selection:text-on-surface overflow-hidden">
+  <main class="h-screen max-h-screen w-full relative overflow-hidden flex flex-col justify-between">
+    <!-- Full-bleed dark media stage -->
+    <div class="absolute inset-0 z-0">
+      <img src="https://lh3.googleusercontent.com/aida/ALJJyrAv6serfqo29IIplluZfHjpDuJnPfb7VOSFJ29-Qd0znsEWQSLnIxMHBmNWi7QEcodxvMmePd3EPkFzGbqlYo3VRefkpIKavjmaOsL3a5YkmL19tqwLwy_BHtHtorGjqNAApMBIoKhwY6I7asEqSgAZverojTlM9WdjnmV_mglq8cUuuwLDBYNUdoRPbpy7OWlYa1tov3ASKNLYRUaRiW__3k9DBkfbkXAFFRBD-XqSpcxbRmCaM1s" alt="Linkupp Official story" class="w-full h-full object-cover" data-stitch-original-src="e6ad4c3463285e07===../../images/media_mesh_node.jpg">
+      <div class="absolute inset-0 bg-gradient-to-b from-obsidian-bg/80 via-obsidian-bg/20 to-obsidian-bg/90" aria-hidden="true"></div>
+    </div>
+
+    <!-- Top Bar: Progress Bars + Author + Controls -->
+    <header class="relative z-10 p-page-margin bg-obsidian-bg/80 backdrop-blur-md flex flex-col gap-gutter-md">
+      <!-- Multi-segment story progress bars -->
+      <div class="grid grid-cols-4 gap-1.5" aria-label="Story progress">
+        <div class="h-1 rounded-full bg-on-surface"></div>
+        <div class="h-1 rounded-full bg-on-surface"></div>
+        <div class="h-1 rounded-full bg-on-surface/25 overflow-hidden">
+          <div class="h-full w-2/3 rounded-full bg-cyan-highlight"></div>
+        </div>
+        <div class="h-1 rounded-full bg-on-surface/25"></div>
+      </div>
+
+      <div class="flex items-center justify-between gap-gutter-sm">
+        <div class="flex items-center gap-gutter-sm min-w-0">
+          <div class="w-9 h-9 rounded-full bg-obsidian-bg/90 border border-official-gold/50 flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-[18px] text-official-gold" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">workspace_premium</span>
+          </div>
+          <div class="flex flex-col min-w-0">
+            <div class="flex items-center gap-1">
+              <span class="font-label text-label-lg text-on-surface truncate">Linkupp Official</span>
+              <span class="px-1.5 py-0.5 rounded-full bg-obsidian-bg/95 border border-official-gold/50 font-mono text-mono-sm text-official-gold shrink-0">Official</span>
+            </div>
+            <span class="font-body text-body-sm text-on-surface/85">12m ago</span>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-1 shrink-0">
+          <button type="button" aria-label="Pause story" class="w-8 h-8 rounded-full bg-obsidian-bg/60 text-on-surface flex items-center justify-center"><span class="material-symbols-outlined text-[18px]">pause</span></button>
+          <button type="button" aria-label="Mute audio" class="w-8 h-8 rounded-full bg-obsidian-bg/60 text-on-surface flex items-center justify-center"><span class="material-symbols-outlined text-[18px]">volume_off</span></button>
+          <a href="../updates-mobile/UpdatesMobile.html" aria-label="Close story" class="w-8 h-8 rounded-full bg-obsidian-bg/60 text-on-surface flex items-center justify-center"><span class="material-symbols-outlined text-[18px]">close</span></a>
+        </div>
+      </div>
+    </header>
+
+    <!-- Center Tap Nav Indicators + Floating Reaction Particles + Caption Pill -->
+    <section class="relative z-10 flex-1 min-h-0 flex flex-col justify-end px-page-margin pb-gutter-lg gap-gutter-md">
+      <!-- Subtle Left/Right Tap Indicators -->
+      <div class="flex items-center justify-between my-auto pointer-events-none" aria-hidden="true">
+        <span class="w-8 h-8 rounded-full bg-obsidian-bg/40 border border-on-surface/10 flex items-center justify-center text-on-surface/60"><span class="material-symbols-outlined text-[18px]">chevron_left</span></span>
+        <span class="w-8 h-8 rounded-full bg-obsidian-bg/40 border border-on-surface/10 flex items-center justify-center text-on-surface/60"><span class="material-symbols-outlined text-[18px]">chevron_right</span></span>
+      </div>
+
+      <!-- Floating Animated Reaction Particles -->
+      <div class="self-end flex flex-col items-center gap-2 pr-2" aria-hidden="true">
+        <span class="text-body-lg opacity-80">🔥</span>
+        <span class="text-body-lg">❤️</span>
+      </div>
+
+      <!-- Caption Glass Pill + Activity Sheet Link -->
+      <div class="flex flex-col items-center gap-gutter-sm">
+        <div class="self-center px-gutter-lg py-gutter-sm rounded-full bg-glass-card/80 backdrop-blur-xl border border-on-surface/15 text-center">
+          <p class="font-body text-body-md text-on-surface">Mesh Relay v2.4 is now live across Sector 4.</p>
+        </div>
+        <a href="../story-activity-sheet/StoryActivitySheet.html" class="inline-flex items-center gap-1.5 px-gutter-md py-1 rounded-full bg-obsidian-bg/80 border border-cyan-highlight/35 font-mono text-mono-sm text-cyan-highlight">
+          <span class="material-symbols-outlined text-[14px]" aria-hidden="true">visibility</span>
+          <span>View Activity (24)</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- Viewer Mode Footer: 10 Quick-Reaction Emoji Chips + Reply Pill -->
+    <footer class="relative z-10 p-page-margin pt-gutter-sm bg-obsidian-bg/80 backdrop-blur-xl border-t border-on-surface/10 flex flex-col gap-gutter-sm">
+      <div class="flex items-center gap-gutter-xs overflow-x-auto pb-1">
+        <button type="button" class="px-2 py-1 rounded-full bg-surface-container-high/80 border border-on-surface/10 text-body-md shrink-0">❤️</button>
+        <button type="button" class="px-2 py-1 rounded-full bg-surface-container-high/80 border border-on-surface/10 text-body-md shrink-0">👍</button>
+        <button type="button" class="px-2 py-1 rounded-full bg-surface-container-high/80 border border-on-surface/10 text-body-md shrink-0">😂</button>
+        <button type="button" class="px-2 py-1 rounded-full bg-surface-container-high/80 border border-on-surface/10 text-body-md shrink-0">😮</button>
+        <button type="button" class="px-2 py-1 rounded-full bg-surface-container-high/80 border border-on-surface/10 text-body-md shrink-0">😢</button>
+        <button type="button" class="px-2 py-1 rounded-full bg-surface-container-high/80 border border-on-surface/10 text-body-md shrink-0">🔥</button>
+        <button type="button" class="px-2 py-1 rounded-full bg-surface-container-high/80 border border-on-surface/10 text-body-md shrink-0">👏</button>
+        <button type="button" class="px-2 py-1 rounded-full bg-surface-container-high/80 border border-on-surface/10 text-body-md shrink-0">🎉</button>
+        <button type="button" class="px-2 py-1 rounded-full bg-surface-container-high/80 border border-on-surface/10 text-body-md shrink-0">💯</button>
+        <button type="button" class="px-2 py-1 rounded-full bg-surface-container-high/80 border border-on-surface/10 text-body-md shrink-0">🚀</button>
+      </div>
+
+      <div class="flex items-center gap-gutter-sm">
+        <input type="text" placeholder="Reply to status..." class="flex-1 rounded-full bg-glass-card/80 border border-on-surface/15 px-gutter-lg py-gutter-sm font-body text-body-md text-on-surface placeholder:text-on-surface-variant/60 focus:border-cyan-highlight focus:ring-1 focus:ring-cyan-highlight focus:outline-none">
+        <button type="button" aria-label="Send reply" class="w-10 h-10 rounded-full bg-gradient-to-r from-primary-container to-primary border border-cyan-highlight/35 text-on-primary flex items-center justify-center shrink-0">
+          <span class="material-symbols-outlined text-[18px]">send</span>
+        </button>
+      </div>
+    </footer>
+  </main>
+
+
+</body></html>

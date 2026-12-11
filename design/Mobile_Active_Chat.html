@@ -1,0 +1,249 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Linkupp — Mobile Active Chat</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="82e1e13270d01924===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'obsidian-bg': '#060B17',
+        'glass-card': '#0D162A',
+        'electric-blue': '#1877F2',
+        'cyan-highlight': '#00D2FF',
+        'mesh-emerald': '#10B981',
+        'official-gold': '#F59E0B',
+        'ptt-purple': '#7C3AED',
+        'sos-red': '#EF4444',
+        'sos-red-deep': '#B91C1C',
+        'light-canvas': '#F4F6FB',
+        'light-card': '#FFFFFF',
+        'light-ink': '#0F172A',
+        'light-muted': '#475569',
+        'light-border': '#CBD5E1',
+        'crisp-white': '#F8FAFC',
+        'muted-slate': '#94A3B8',
+        'surface': '#060B17',
+        'on-surface': '#F8FAFC',
+        'on-surface-variant': '#94A3B8',
+        'surface-container': '#0D162A',
+        'surface-container-high': '#161B28',
+        'outline': '#414755',
+        'outline-variant': '#2B303E',
+        'primary': '#005BC0',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#002E69',
+        'on-primary-container': '#D8E2FF',
+        'secondary': '#00D2FF',
+        'on-secondary': '#001F28',
+        'tertiary': '#10B981',
+        'on-tertiary': '#002113',
+        'tertiary-container': '#003824',
+        'on-tertiary-container': '#6FFBBE',
+        'error': '#DD3739',
+        'on-error': '#060606',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '20px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"Red Hat Mono"', 'monospace'],
+        'otp': ['"Plus Jakarta Sans"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '48px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'display-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.4px', fontWeight: '600' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'body-lg': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '500' }],
+        'otp-digit': ['22px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '280ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-enter': 'cubic-bezier(0.16, 1, 0.3, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Plus+Jakarta+Sans:wght@500;600;700&amp;family=Red+Hat+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-obsidian-bg text-on-surface font-body antialiased selection:bg-electric-blue/30 selection:text-on-surface overflow-hidden">
+  <div class="h-screen max-h-screen w-full relative overflow-hidden flex flex-col justify-between">
+    <!-- Mobile Active Chat Topbar with Back Button -->
+    <header class="px-gutter-md py-gutter-md bg-glass-card/85 backdrop-blur-xl border-b border-on-surface/10 flex items-center justify-between gap-gutter-sm">
+      <div class="flex items-center gap-gutter-sm min-w-0">
+        <a href="../messenger-mobile-chats/MessengerMobileChats.html" aria-label="Back to chats" class="w-9 h-9 rounded-md text-on-surface hover:bg-on-surface/5 flex items-center justify-center shrink-0">
+          <span class="material-symbols-outlined text-[20px]">arrow_back</span>
+        </a>
+        <div class="relative shrink-0">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrBTVFsLLjq4TH1vEZyOpXj23qy1uaUSKwDDfS6V53M2xwQyt1ISkUlf1-PQIOaUxjADrQYw6vELWCNIOpPzA2rFgxMwSFO1DmjF9XpF501RSgOkJSivgGTTwTI5abqnacNRbiZZdyitZ7ULyLiQUnbzIec1zJdAeG58XTjjQLE4JLlIaA84qpTdM1DHj6YwIpea3DSt00CkHVtOV3DUHiAH261I4fMdyEEiVuwohHVa3i0jhTO7" alt="Marcus Chen" class="w-9 h-9 rounded-full object-cover" data-stitch-original-src="b707360834fee6c9===../../images/avatar_marcus.jpg">
+          <span class="absolute bottom-0 right-0 w-2.5 h-2.5 rounded-full bg-mesh-emerald border-2 border-obsidian-bg" aria-hidden="true"></span>
+        </div>
+        <div class="flex flex-col min-w-0">
+          <div class="flex items-center gap-gutter-xs">
+            <h1 data-design-text-token="title-md" class="font-headline text-title-md text-on-surface truncate">Marcus Chen</h1>
+            <span class="material-symbols-outlined text-[14px] text-cyan-highlight shrink-0" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">verified</span>
+          </div>
+          <span class="font-mono text-mono-sm text-on-tertiary-container truncate">Online • E2EE 🔒</span>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-gutter-xs shrink-0">
+        <a href="../incoming-call-mobile/IncomingCallMobile.html" aria-label="Voice Call" class="w-8 h-8 rounded-md text-on-surface-variant hover:text-on-surface flex items-center justify-center">
+          <span class="material-symbols-outlined text-[19px]">call</span>
+        </a>
+        <a href="../ai-thread-summary-modal/AiThreadSummaryModal.html" aria-label="AI Summary" class="w-8 h-8 rounded-md bg-primary-container/50 border border-cyan-highlight/30 text-cyan-highlight flex items-center justify-center">
+          <span class="material-symbols-outlined text-[17px]">auto_awesome</span>
+        </a>
+        <button type="button" aria-label="More options" class="w-8 h-8 rounded-md text-on-surface-variant hover:text-on-surface flex items-center justify-center">
+          <span class="material-symbols-outlined text-[19px]">more_vert</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Sticky Pinned Message Bar -->
+    <div class="px-gutter-lg py-gutter-sm bg-surface-container-high/70 border-b border-on-surface/10 flex items-center justify-between gap-gutter-sm">
+      <div class="flex items-center gap-gutter-xs min-w-0">
+        <span class="material-symbols-outlined text-[15px] text-cyan-highlight shrink-0" aria-hidden="true">push_pin</span>
+        <span class="font-body text-body-sm text-on-surface-variant truncate">Mesh relay key: 9F4A-7C21</span>
+      </div>
+      <button type="button" class="px-gutter-sm py-0.5 rounded-sm bg-obsidian-bg/60 border border-on-surface/10 font-label text-label-md text-cyan-highlight shrink-0">Jump</button>
+    </div>
+
+    <!-- Message Thread -->
+    <main class="flex-1 overflow-y-auto px-gutter-lg py-gutter-md flex flex-col gap-gutter-md">
+      <!-- Incoming bubble with AI Translation -->
+      <div class="flex flex-col items-start gap-gutter-xs max-w-xs">
+        <div class="rounded-xl rounded-tl-sm bg-glass-card/80 border border-on-surface/10 p-gutter-md flex flex-col gap-gutter-sm">
+          <p class="font-body text-body-md text-on-surface">El nodo de malla ya está activo en el tejado norte.</p>
+          <div class="rounded-md bg-obsidian-bg/70 border border-cyan-highlight/20 p-gutter-sm flex flex-col gap-1">
+            <span class="font-mono text-mono-sm text-cyan-highlight">Translated to English</span>
+            <p class="font-body text-body-sm text-on-surface-variant">The mesh node is already active on the north roof.</p>
+          </div>
+          <span class="font-body text-body-sm tabular-nums text-on-surface-variant self-end">10:36</span>
+        </div>
+        <div class="flex items-center gap-gutter-xs">
+          <span class="px-gutter-sm py-0.5 rounded-full bg-surface-container-high border border-on-surface/10 font-body text-body-sm tabular-nums text-on-surface">❤️ 2</span>
+          <span class="px-gutter-sm py-0.5 rounded-full bg-surface-container-high border border-on-surface/10 font-body text-body-sm tabular-nums text-on-surface">🔥 1</span>
+        </div>
+      </div>
+
+      <!-- Outgoing Electric Blue gradient bubble -->
+      <div class="flex flex-col items-end gap-gutter-xs self-end max-w-xs">
+        <div class="rounded-xl rounded-tr-sm bg-gradient-to-r from-primary-container to-primary border border-cyan-highlight/30 p-gutter-md flex flex-col gap-gutter-xs">
+          <p class="font-body text-body-md text-on-primary">Signal latency is under 12ms across three hops.</p>
+          <div class="flex items-center justify-end gap-gutter-xs text-on-primary/80">
+            <span class="font-body text-body-sm tabular-nums">10:38</span>
+            <span class="material-symbols-outlined text-[14px] text-cyan-highlight" aria-hidden="true">done_all</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Voice Note + AI Transcription -->
+      <div class="flex flex-col items-start gap-gutter-xs max-w-xs">
+        <div class="w-full rounded-xl rounded-tl-sm bg-glass-card/80 border border-on-surface/10 p-gutter-md flex flex-col gap-gutter-sm">
+          <div class="flex items-center gap-gutter-sm">
+            <button type="button" aria-label="Play voice note" class="w-8 h-8 rounded-full bg-primary text-on-primary flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-[18px]" style="font-variation-settings: &#39;FILL&#39; 1;">play_arrow</span>
+            </button>
+            <div class="flex-1 flex items-center gap-1 h-6" aria-hidden="true">
+              <span class="w-1 h-3 rounded-full bg-cyan-highlight"></span>
+              <span class="w-1 h-5 rounded-full bg-cyan-highlight"></span>
+              <span class="w-1 h-4 rounded-full bg-cyan-highlight"></span>
+              <span class="w-1 h-6 rounded-full bg-cyan-highlight"></span>
+              <span class="w-1 h-3 rounded-full bg-on-surface-variant/40"></span>
+              <span class="w-1 h-5 rounded-full bg-on-surface-variant/40"></span>
+              <span class="w-1 h-4 rounded-full bg-on-surface-variant/40"></span>
+              <span class="w-1 h-3 rounded-full bg-on-surface-variant/40"></span>
+            </div>
+            <span class="font-mono text-mono-sm tabular-nums text-on-surface-variant">0:18</span>
+          </div>
+          <div class="rounded-md bg-obsidian-bg/70 border border-on-surface/10 p-gutter-sm">
+            <span class="font-mono text-mono-sm text-cyan-highlight block mb-1">AI Transcription</span>
+            <p class="font-body text-body-sm text-on-surface-variant">&#34;Battery reserve on relay two is at 94%.&#34;</p>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <!-- Active Voice-Recording Waveform Bar + Smart Replies -->
+    <footer class="bg-glass-card/90 backdrop-blur-xl border-t border-on-surface/10 px-gutter-lg py-gutter-md flex flex-col gap-gutter-sm">
+      <!-- AI Smart Replies -->
+      <div class="flex items-center gap-gutter-xs overflow-x-auto">
+        <span class="material-symbols-outlined text-[14px] text-cyan-highlight shrink-0" aria-hidden="true">auto_awesome</span>
+        <button type="button" class="px-gutter-md py-1 rounded-full bg-surface-container-high/80 border border-on-surface/10 font-body text-body-sm text-on-surface shrink-0">Lock 915 MHz</button>
+        <button type="button" class="px-gutter-md py-1 rounded-full bg-surface-container-high/80 border border-on-surface/10 font-body text-body-sm text-on-surface shrink-0">Verify keys</button>
+      </div>
+
+      <!-- Active Voice-Recording Waveform Bar -->
+      <div class="flex items-center justify-between gap-gutter-sm px-gutter-md py-gutter-sm rounded-full bg-obsidian-bg/85 border border-cyan-highlight/35">
+        <button type="button" aria-label="Cancel recording" class="w-8 h-8 rounded-full text-error hover:bg-error/15 flex items-center justify-center shrink-0">
+          <span class="material-symbols-outlined text-[18px]">delete</span>
+        </button>
+
+        <div class="flex items-center gap-gutter-sm flex-1 min-w-0">
+          <span class="w-2.5 h-2.5 rounded-full bg-error shrink-0" aria-hidden="true"></span>
+          <span class="font-mono text-mono-sm tabular-nums text-on-surface shrink-0">00:14</span>
+          <div class="flex-1 flex items-center justify-center gap-1 h-6 overflow-hidden" aria-hidden="true">
+            <span class="w-1 h-2 rounded-full bg-cyan-highlight"></span>
+            <span class="w-1 h-4 rounded-full bg-cyan-highlight"></span>
+            <span class="w-1 h-6 rounded-full bg-cyan-highlight"></span>
+            <span class="w-1 h-3 rounded-full bg-cyan-highlight"></span>
+            <span class="w-1 h-5 rounded-full bg-cyan-highlight"></span>
+            <span class="w-1 h-4 rounded-full bg-cyan-highlight"></span>
+            <span class="w-1 h-6 rounded-full bg-cyan-highlight"></span>
+            <span class="w-1 h-3 rounded-full bg-cyan-highlight"></span>
+            <span class="w-1 h-5 rounded-full bg-cyan-highlight"></span>
+            <span class="w-1 h-2 rounded-full bg-cyan-highlight"></span>
+          </div>
+        </div>
+
+        <button type="button" aria-label="Send voice note" class="w-9 h-9 rounded-full bg-gradient-to-r from-primary-container to-primary border border-cyan-highlight/35 text-on-primary flex items-center justify-center shrink-0">
+          <span class="material-symbols-outlined text-[18px]">send</span>
+        </button>
+      </div>
+    </footer>
+  </div>
+
+
+</body></html>

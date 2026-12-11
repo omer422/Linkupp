@@ -1,0 +1,253 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Linkupp — Mobile Chats List</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="82e1e13270d01924===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'obsidian-bg': '#060B17',
+        'glass-card': '#0D162A',
+        'electric-blue': '#1877F2',
+        'cyan-highlight': '#00D2FF',
+        'mesh-emerald': '#10B981',
+        'official-gold': '#F59E0B',
+        'ptt-purple': '#7C3AED',
+        'sos-red': '#EF4444',
+        'sos-red-deep': '#B91C1C',
+        'light-canvas': '#F4F6FB',
+        'light-card': '#FFFFFF',
+        'light-ink': '#0F172A',
+        'light-muted': '#475569',
+        'light-border': '#CBD5E1',
+        'crisp-white': '#F8FAFC',
+        'muted-slate': '#94A3B8',
+        'surface': '#060B17',
+        'on-surface': '#F8FAFC',
+        'on-surface-variant': '#94A3B8',
+        'surface-container': '#0D162A',
+        'surface-container-high': '#161B28',
+        'outline': '#414755',
+        'outline-variant': '#2B303E',
+        'primary': '#005BC0',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#002E69',
+        'on-primary-container': '#D8E2FF',
+        'secondary': '#00D2FF',
+        'on-secondary': '#001F28',
+        'tertiary': '#10B981',
+        'on-tertiary': '#002113',
+        'tertiary-container': '#003824',
+        'on-tertiary-container': '#6FFBBE',
+        'error': '#DD3739',
+        'on-error': '#060606',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '20px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"Red Hat Mono"', 'monospace'],
+        'otp': ['"Plus Jakarta Sans"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '48px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'display-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.4px', fontWeight: '600' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'body-lg': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '500' }],
+        'otp-digit': ['22px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '280ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-enter': 'cubic-bezier(0.16, 1, 0.3, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Plus+Jakarta+Sans:wght@500;600;700&amp;family=Red+Hat+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-obsidian-bg text-on-surface font-body antialiased selection:bg-electric-blue/30 selection:text-on-surface overflow-hidden">
+  <div class="h-screen max-h-screen w-full relative overflow-hidden flex flex-col justify-between">
+    <!-- Top Header + Search + Filters -->
+    <header class="p-page-margin pb-gutter-md bg-glass-card/80 backdrop-blur-xl border-b border-on-surface/10 flex flex-col gap-gutter-md">
+      <div class="flex items-center justify-between">
+        <div class="flex items-center gap-gutter-sm">
+          <svg class="w-7 h-7" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <defs>
+              <linearGradient id="mobListGrad" x1="16" y1="8" x2="40" y2="36" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#00D2FF"></stop>
+                <stop offset="100%" stop-color="#1877F2"></stop>
+              </linearGradient>
+            </defs>
+            <path d="M12 10C10.3431 10 9 11.3431 9 13V31C9 32.6569 10.3431 34 12 34H15L12 39L19.5 34H29C30.6569 34 32 32.6569 32 31V27" stroke="#F8FAFC" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"></path>
+            <path d="M16 16V27H25" stroke="#F8FAFC" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"></path>
+            <path d="M22 14C22 11.7909 23.7909 10 26 10H36C37.6569 10 39 11.3431 39 13V28C39 29.6569 37.6569 31 36 31H33L36 36L28.5 31H26" stroke="url(#mobListGrad)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"></path>
+          </svg>
+          <h1 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Linkupp</h1>
+        </div>
+        <button type="button" aria-label="New encrypted chat" class="w-9 h-9 rounded-md bg-surface-container-high/80 border border-on-surface/10 text-on-surface flex items-center justify-center">
+          <span class="material-symbols-outlined text-[18px]">edit_square</span>
+        </button>
+      </div>
+
+      <!-- Search pill -->
+      <div class="relative flex items-center">
+        <span class="material-symbols-outlined text-[18px] text-on-surface-variant absolute left-3.5 pointer-events-none" aria-hidden="true">search</span>
+        <input type="search" placeholder="Search chats..." class="w-full rounded-full bg-obsidian-bg/70 border border-on-surface/10 pl-10 pr-gutter-lg py-gutter-sm font-body text-body-md text-on-surface placeholder:text-on-surface-variant/60 focus:border-cyan-highlight focus:ring-1 focus:ring-cyan-highlight focus:outline-none">
+      </div>
+
+      <!-- Filter chips -->
+      <div class="flex items-center gap-gutter-xs overflow-x-auto">
+        <button type="button" class="px-gutter-md py-1 rounded-full bg-primary-container/60 border border-cyan-highlight/35 font-label text-label-md text-on-surface shrink-0">All</button>
+        <button type="button" class="px-gutter-md py-1 rounded-full bg-obsidian-bg/50 border border-on-surface/10 font-label text-label-md text-on-surface-variant shrink-0">Unread</button>
+        <button type="button" class="px-gutter-md py-1 rounded-full bg-obsidian-bg/50 border border-on-surface/10 font-label text-label-md text-on-surface-variant shrink-0">Groups</button>
+        <button type="button" class="px-gutter-md py-1 rounded-full bg-obsidian-bg/50 border border-on-surface/10 font-label text-label-md text-on-surface-variant shrink-0">Channels</button>
+      </div>
+    </header>
+
+    <!-- Conversation List -->
+    <main class="flex-1 overflow-y-auto px-gutter-md py-gutter-md flex flex-col gap-gutter-xs">
+      <!-- Row 1 -->
+      <button type="button" onclick="window.location.href=&#39;../messenger-mobile-chat/MessengerMobileChat.html&#39;" class="w-full text-left p-gutter-md rounded-lg bg-glass-card/80 border border-cyan-highlight/25 flex items-center gap-gutter-md">
+        <div class="relative shrink-0">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrBTVFsLLjq4TH1vEZyOpXj23qy1uaUSKwDDfS6V53M2xwQyt1ISkUlf1-PQIOaUxjADrQYw6vELWCNIOpPzA2rFgxMwSFO1DmjF9XpF501RSgOkJSivgGTTwTI5abqnacNRbiZZdyitZ7ULyLiQUnbzIec1zJdAeG58XTjjQLE4JLlIaA84qpTdM1DHj6YwIpea3DSt00CkHVtOV3DUHiAH261I4fMdyEEiVuwohHVa3i0jhTO7" alt="Marcus Chen" class="w-12 h-12 rounded-full object-cover" data-stitch-original-src="b707360834fee6c9===../../images/avatar_marcus.jpg">
+          <span class="absolute bottom-0 right-0 w-3 h-3 rounded-full bg-mesh-emerald border-2 border-obsidian-bg" aria-hidden="true"></span>
+        </div>
+        <div class="flex-1 min-w-0 flex flex-col gap-gutter-xs">
+          <div class="flex items-center justify-between gap-gutter-xs">
+            <div class="flex items-center gap-gutter-xs min-w-0">
+              <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface truncate">Marcus Chen</span>
+              <span class="material-symbols-outlined text-[15px] text-cyan-highlight shrink-0" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">verified</span>
+            </div>
+            <span class="font-body text-body-sm tabular-nums text-cyan-highlight shrink-0">10:42</span>
+          </div>
+          <div class="flex items-center justify-between gap-gutter-xs">
+            <span class="font-body text-body-sm text-on-surface-variant truncate">Poll: Mesh relay frequency?</span>
+            <span class="px-2 py-0.5 rounded-full bg-primary text-on-primary font-mono text-mono-sm tabular-nums shrink-0">2</span>
+          </div>
+        </div>
+      </button>
+
+      <!-- Row 2 -->
+      <button type="button" class="w-full text-left p-gutter-md rounded-lg bg-glass-card/50 border border-on-surface/10 flex items-center gap-gutter-md">
+        <div class="relative shrink-0">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrB96zT2H2VMuscg2dGXBlALez8AUPnO2VeS3h-SFQzNyhQkJDVCWV8ekyDVKRUG2D0RelnI0STc4dvhFv7xyZ7ViCUGRc13hdNDEgjMqSO58xgAXgpFB8QubaMDlH76FZdy5KLTkvE6JagVlkv0OcpB2k11HVqc7kOEJAfXOfRcfgX71ZD5a_QzFmbWOwOfyPL8o_2orxU-eFx_Pg-k3F2mpSwOZ5PN9VsARaBQzN2RKecDJw" alt="Aria Takahashi" class="w-12 h-12 rounded-full object-cover" data-stitch-original-src="79f620724deb5dbb===../../images/avatar_aria.jpg">
+          <span class="absolute bottom-0 right-0 w-3 h-3 rounded-full bg-mesh-emerald border-2 border-obsidian-bg" aria-hidden="true"></span>
+        </div>
+        <div class="flex-1 min-w-0 flex flex-col gap-gutter-xs">
+          <div class="flex items-center justify-between gap-gutter-xs">
+            <div class="flex items-center gap-gutter-xs min-w-0">
+              <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface truncate">Aria Takahashi</span>
+              <span class="material-symbols-outlined text-[15px] text-cyan-highlight shrink-0" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">verified</span>
+            </div>
+            <span class="font-body text-body-sm tabular-nums text-on-surface-variant shrink-0">09:18</span>
+          </div>
+          <span class="font-body text-body-sm text-on-surface-variant truncate">Sent the spatial glass spec</span>
+        </div>
+      </button>
+
+      <!-- Row 3: Off-Grid Mesh -->
+      <button type="button" class="w-full text-left p-gutter-md rounded-lg bg-glass-card/50 border border-mesh-emerald/25 flex items-center gap-gutter-md">
+        <div class="relative shrink-0 w-12 h-12 rounded-full bg-mesh-emerald/15 border border-mesh-emerald/30 flex items-center justify-center">
+          <span class="material-symbols-outlined text-[22px] text-mesh-emerald" aria-hidden="true">cell_tower</span>
+        </div>
+        <div class="flex-1 min-w-0 flex flex-col gap-gutter-xs">
+          <div class="flex items-center justify-between gap-gutter-xs">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface truncate">Sector 4 Mesh Ops</span>
+            <span class="font-body text-body-sm tabular-nums text-on-surface-variant shrink-0">08:55</span>
+          </div>
+          <div class="flex items-center justify-between gap-gutter-xs">
+            <span class="font-body text-body-sm text-on-tertiary-container truncate">4 peers synced off-grid</span>
+            <span class="px-2 py-0.5 rounded-full bg-mesh-emerald/20 border border-mesh-emerald/30 text-on-tertiary-container font-mono text-mono-sm tabular-nums shrink-0">5</span>
+          </div>
+        </div>
+      </button>
+
+      <!-- Row 4 -->
+      <button type="button" class="w-full text-left p-gutter-md rounded-lg bg-glass-card/50 border border-on-surface/10 flex items-center gap-gutter-md">
+        <div class="relative shrink-0 w-12 h-12 rounded-full bg-surface-container-high border border-on-surface/10 flex items-center justify-center">
+          <span class="font-headline text-title-md text-cyan-highlight">DK</span>
+        </div>
+        <div class="flex-1 min-w-0 flex flex-col gap-gutter-xs">
+          <div class="flex items-center justify-between gap-gutter-xs">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface truncate">Devon K.</span>
+            <span class="font-body text-body-sm tabular-nums text-on-surface-variant shrink-0">Yesterday</span>
+          </div>
+          <span class="font-body text-body-sm text-on-surface-variant truncate">Key rotation verified ✓</span>
+        </div>
+      </button>
+    </main>
+
+    <!-- 6-item Bottom Nav -->
+    <nav aria-label="Mobile navigation" class="bg-glass-card/90 backdrop-blur-xl border-t border-on-surface/10 px-gutter-xs py-gutter-sm grid grid-cols-6 gap-gutter-xs">
+      <a href="../messenger-mobile-chats/MessengerMobileChats.html" aria-current="page" class="flex flex-col items-center gap-1 py-1 text-cyan-highlight">
+        <span class="material-symbols-outlined text-[20px]" style="font-variation-settings: &#39;FILL&#39; 1;">chat_bubble</span>
+        <span class="font-label text-label-md">Chats</span>
+      </a>
+      <a href="../contacts-mobile/ContactsMobile.html" class="flex flex-col items-center gap-1 py-1 text-on-surface-variant">
+        <span class="material-symbols-outlined text-[20px]">group</span>
+        <span class="font-label text-label-md">Contacts</span>
+      </a>
+      <a href="../calls-mobile/CallsMobile.html" class="flex flex-col items-center gap-1 py-1 text-on-surface-variant">
+        <span class="material-symbols-outlined text-[20px]">call</span>
+        <span class="font-label text-label-md">Calls</span>
+      </a>
+      <a href="../mesh-radar-mobile/MeshRadarMobile.html" class="relative flex flex-col items-center gap-1 py-1 text-on-tertiary-container">
+        <span class="material-symbols-outlined text-[20px] text-mesh-emerald">cell_tower</span>
+        <span class="font-label text-label-md">Off-Grid</span>
+        <span class="absolute top-1 right-3 w-1.5 h-1.5 rounded-full bg-mesh-emerald" aria-hidden="true"></span>
+      </a>
+      <a href="../updates-mobile/UpdatesMobile.html" class="flex flex-col items-center gap-1 py-1 text-on-surface-variant">
+        <span class="material-symbols-outlined text-[20px]">stream</span>
+        <span class="font-label text-label-md">Updates</span>
+      </a>
+      <a href="../settings-mobile/SettingsMobile.html" class="flex flex-col items-center gap-1 py-1 text-on-surface-variant">
+        <span class="material-symbols-outlined text-[20px]">settings</span>
+        <span class="font-label text-label-md">Settings</span>
+      </a>
+    </nav>
+  </div>
+
+
+</body></html>

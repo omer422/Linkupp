@@ -1,0 +1,170 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Linkupp — Appearance &amp; Themes (Mobile)</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="82e1e13270d01924===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'obsidian-bg': '#060B17',
+        'glass-card': '#0D162A',
+        'electric-blue': '#1877F2',
+        'cyan-highlight': '#00D2FF',
+        'mesh-emerald': '#10B981',
+        'official-gold': '#F59E0B',
+        'ptt-purple': '#7C3AED',
+        'sos-red': '#EF4444',
+        'sos-red-deep': '#B91C1C',
+        'light-canvas': '#F4F6FB',
+        'light-card': '#FFFFFF',
+        'light-ink': '#0F172A',
+        'light-muted': '#475569',
+        'light-border': '#CBD5E1',
+        'crisp-white': '#F8FAFC',
+        'muted-slate': '#94A3B8',
+        'surface': '#060B17',
+        'on-surface': '#F8FAFC',
+        'on-surface-variant': '#94A3B8',
+        'surface-container': '#0D162A',
+        'surface-container-high': '#161B28',
+        'outline': '#414755',
+        'outline-variant': '#2B303E',
+        'primary': '#005BC0',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#002E69',
+        'on-primary-container': '#D8E2FF',
+        'secondary': '#00D2FF',
+        'on-secondary': '#001F28',
+        'tertiary': '#10B981',
+        'on-tertiary': '#002113',
+        'tertiary-container': '#003824',
+        'on-tertiary-container': '#6FFBBE',
+        'error': '#DD3739',
+        'on-error': '#060606',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '20px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"Red Hat Mono"', 'monospace'],
+        'otp': ['"Plus Jakarta Sans"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '48px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'display-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.4px', fontWeight: '600' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'body-lg': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '500' }],
+        'otp-digit': ['22px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '280ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-enter': 'cubic-bezier(0.16, 1, 0.3, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Plus+Jakarta+Sans:wght@500;600;700&amp;family=Red+Hat+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-obsidian-bg text-on-surface font-body antialiased selection:bg-electric-blue/30 selection:text-on-surface overflow-hidden">
+  <div class="h-screen max-h-screen w-full relative overflow-hidden flex flex-col justify-between">
+    <header class="p-page-margin pb-gutter-md bg-glass-card/80 backdrop-blur-xl border-b border-on-surface/10 flex items-center gap-gutter-sm shrink-0">
+      <a href="../settings-mobile/SettingsMobile.html" aria-label="Back to Settings" class="w-9 h-9 rounded-md bg-obsidian-bg/60 border border-on-surface/10 flex items-center justify-center text-on-surface"><span class="material-symbols-outlined text-[18px]">arrow_back</span></a>
+      <h1 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Appearance &amp; Themes</h1>
+    </header>
+
+    <main class="flex-1 min-h-0 overflow-y-auto px-gutter-md py-gutter-md flex flex-col gap-gutter-md">
+      <section class="rounded-xl bg-glass-card/80 border border-cyan-highlight/40 p-gutter-md flex items-center justify-between">
+        <div>
+          <p class="font-headline text-title-md text-on-surface">Linkupp Signature</p>
+          <p class="font-body text-body-sm text-on-surface-variant">Obsidian-Glass Dark (Default)</p>
+        </div>
+        <span class="px-2.5 py-0.5 rounded-full bg-primary-container/60 border border-cyan-highlight/35 font-mono text-mono-sm text-cyan-highlight">ACTIVE</span>
+      </section>
+
+      <section class="flex flex-col gap-gutter-xs">
+        <h2 class="font-label text-label-md text-on-surface-variant">Dark Palettes</h2>
+        <div class="grid grid-cols-2 gap-gutter-sm">
+          <div class="rounded-lg bg-glass-card/80 border border-cyan-highlight/40 p-gutter-sm font-label text-label-md text-on-surface">Midnight Navy</div>
+          <div class="rounded-lg bg-glass-card/80 border border-on-surface/10 p-gutter-sm font-label text-label-md text-on-surface">Obsidian Charcoal</div>
+          <div class="rounded-lg bg-glass-card/80 border border-on-surface/10 p-gutter-sm font-label text-label-md text-on-surface">Deep Amethyst</div>
+          <div class="rounded-lg bg-glass-card/80 border border-on-surface/10 p-gutter-sm font-label text-label-md text-on-surface">Ruby Noir</div>
+          <div class="rounded-lg bg-glass-card/80 border border-on-surface/10 p-gutter-sm font-label text-label-md text-on-surface col-span-2">Matrix Emerald</div>
+        </div>
+      </section>
+
+      <section class="flex flex-col gap-gutter-xs">
+        <h2 class="font-label text-label-md text-on-surface-variant">Light Palettes</h2>
+        <div class="grid grid-cols-2 gap-gutter-sm">
+          <a href="../messenger-light-desktop/MessengerLightDesktop.html" class="rounded-lg bg-light-card border border-electric-blue p-gutter-sm font-label text-label-md text-light-ink">Pure Cloud</a>
+          <a href="../messenger-light-desktop/MessengerLightDesktop.html" class="rounded-lg bg-light-card border border-light-border p-gutter-sm font-label text-label-md text-light-ink">Warm Sand</a>
+          <a href="../messenger-light-desktop/MessengerLightDesktop.html" class="rounded-lg bg-light-card border border-light-border p-gutter-sm font-label text-label-md text-light-ink">Mint Blossom</a>
+          <a href="../messenger-light-desktop/MessengerLightDesktop.html" class="rounded-lg bg-light-card border border-light-border p-gutter-sm font-label text-label-md text-light-ink">Rose Sunset</a>
+          <a href="../messenger-light-desktop/MessengerLightDesktop.html" class="rounded-lg bg-light-card border border-light-border p-gutter-sm font-label text-label-md text-light-ink col-span-2">Nordic Frost</a>
+        </div>
+      </section>
+
+      <section class="rounded-xl bg-glass-card/80 border border-on-surface/10 p-gutter-md flex items-center justify-between">
+        <span class="font-label text-label-md text-on-surface">Chat Font Size</span>
+        <div class="flex items-center gap-1 p-1 rounded-md bg-obsidian-bg/80 border border-on-surface/10">
+          <button type="button" class="px-2 py-1 rounded font-label text-label-md text-on-surface-variant">S</button>
+          <button type="button" class="px-2 py-1 rounded bg-primary-container/70 font-label text-label-md text-on-surface">M</button>
+          <button type="button" class="px-2 py-1 rounded font-label text-label-md text-on-surface-variant">L</button>
+        </div>
+      </section>
+    </main>
+
+    <!-- 6-item Bottom Nav (Settings active) -->
+    <nav aria-label="Mobile navigation" class="bg-glass-card/90 backdrop-blur-xl border-t border-on-surface/10 px-gutter-xs py-gutter-sm grid grid-cols-6 gap-gutter-xs">
+      <a href="../messenger-mobile-chats/MessengerMobileChats.html" class="flex flex-col items-center gap-1 py-1 text-on-surface-variant"><span class="material-symbols-outlined text-[20px]">chat_bubble</span><span class="font-label text-label-md">Chats</span></a>
+      <a href="../contacts-mobile/ContactsMobile.html" class="flex flex-col items-center gap-1 py-1 text-on-surface-variant"><span class="material-symbols-outlined text-[20px]">group</span><span class="font-label text-label-md">Contacts</span></a>
+      <a href="../calls-mobile/CallsMobile.html" class="flex flex-col items-center gap-1 py-1 text-on-surface-variant"><span class="material-symbols-outlined text-[20px]">call</span><span class="font-label text-label-md">Calls</span></a>
+      <a href="../mesh-radar-mobile/MeshRadarMobile.html" class="relative flex flex-col items-center gap-1 py-1 text-on-tertiary-container"><span class="material-symbols-outlined text-[20px] text-mesh-emerald">cell_tower</span><span class="font-label text-label-md">Off-Grid</span><span class="absolute top-1 right-3 w-1.5 h-1.5 rounded-full bg-mesh-emerald" aria-hidden="true"></span></a>
+      <a href="../updates-mobile/UpdatesMobile.html" class="flex flex-col items-center gap-1 py-1 text-on-surface-variant"><span class="material-symbols-outlined text-[20px]">stream</span><span class="font-label text-label-md">Updates</span></a>
+      <a href="../settings-mobile/SettingsMobile.html" aria-current="page" class="flex flex-col items-center gap-1 py-1 text-cyan-highlight"><span class="material-symbols-outlined text-[20px]" style="font-variation-settings: &#39;FILL&#39; 1;">settings</span><span class="font-label text-label-md">Settings</span></a>
+    </nav>
+  </div>
+
+
+</body></html>

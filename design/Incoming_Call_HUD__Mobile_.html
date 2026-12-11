@@ -1,0 +1,161 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Linkupp — Incoming Call HUD (Mobile)</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="82e1e13270d01924===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'obsidian-bg': '#060B17',
+        'glass-card': '#0D162A',
+        'electric-blue': '#1877F2',
+        'cyan-highlight': '#00D2FF',
+        'mesh-emerald': '#10B981',
+        'official-gold': '#F59E0B',
+        'ptt-purple': '#7C3AED',
+        'sos-red': '#EF4444',
+        'sos-red-deep': '#B91C1C',
+        'light-canvas': '#F4F6FB',
+        'light-card': '#FFFFFF',
+        'light-ink': '#0F172A',
+        'light-muted': '#475569',
+        'light-border': '#CBD5E1',
+        'crisp-white': '#F8FAFC',
+        'muted-slate': '#94A3B8',
+        'surface': '#060B17',
+        'on-surface': '#F8FAFC',
+        'on-surface-variant': '#94A3B8',
+        'surface-container': '#0D162A',
+        'surface-container-high': '#161B28',
+        'outline': '#414755',
+        'outline-variant': '#2B303E',
+        'primary': '#005BC0',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#002E69',
+        'on-primary-container': '#D8E2FF',
+        'secondary': '#00D2FF',
+        'on-secondary': '#001F28',
+        'tertiary': '#10B981',
+        'on-tertiary': '#002113',
+        'tertiary-container': '#003824',
+        'on-tertiary-container': '#6FFBBE',
+        'error': '#DD3739',
+        'on-error': '#060606',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '20px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"Red Hat Mono"', 'monospace'],
+        'otp': ['"Plus Jakarta Sans"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '48px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'display-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.4px', fontWeight: '600' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'body-lg': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '500' }],
+        'otp-digit': ['22px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '280ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-enter': 'cubic-bezier(0.16, 1, 0.3, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Plus+Jakarta+Sans:wght@500;600;700&amp;family=Red+Hat+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    @keyframes callPulseMob {
+      0% { transform: scale(0.95); opacity: 0.7; }
+      70% { transform: scale(1.22); opacity: 0; }
+      100% { transform: scale(1.22); opacity: 0; }
+    }
+    .pulse-ring-1 { animation: callPulseMob 2.2s cubic-bezier(0.2, 0, 0, 1) infinite; }
+    .pulse-ring-2 { animation: callPulseMob 2.2s cubic-bezier(0.2, 0, 0, 1) 0.7s infinite; }
+  </style>
+</head>
+<body class="bg-obsidian-bg text-on-surface font-body antialiased selection:bg-electric-blue/30 selection:text-on-surface overflow-hidden">
+  <main class="h-screen max-h-screen w-full relative overflow-hidden flex items-center justify-center p-page-margin">
+    <div class="pointer-events-none absolute inset-0 flex items-center justify-center" aria-hidden="true">
+      <div class="w-80 h-80 rounded-full bg-electric-blue/15 blur-3xl"></div>
+      <div class="w-64 h-64 rounded-full bg-mesh-emerald/10 blur-3xl -ml-16"></div>
+    </div>
+
+    <section role="dialog" aria-modal="true" aria-labelledby="incoming-caller-mob" class="relative z-10 w-full rounded-xl bg-glass-card/85 backdrop-blur-xl border border-on-surface/10 p-gutter-xl shadow-2xl flex flex-col items-center text-center gap-gutter-xl">
+      <span class="inline-flex items-center gap-gutter-xs px-gutter-md py-1.5 rounded-full bg-mesh-emerald/10 border border-mesh-emerald/25 font-mono text-mono-sm text-on-tertiary-container">
+        <span>🔒 End-to-End Encrypted • Linkupp Call</span>
+      </span>
+
+      <div class="relative w-36 h-36 flex items-center justify-center">
+        <span class="pulse-ring-1 absolute inset-0 rounded-full border border-cyan-highlight/40" aria-hidden="true"></span>
+        <span class="pulse-ring-2 absolute inset-2 rounded-full border border-mesh-emerald/40" aria-hidden="true"></span>
+        <img src="https://lh3.googleusercontent.com/aida/ALJJyrBTVFsLLjq4TH1vEZyOpXj23qy1uaUSKwDDfS6V53M2xwQyt1ISkUlf1-PQIOaUxjADrQYw6vELWCNIOpPzA2rFgxMwSFO1DmjF9XpF501RSgOkJSivgGTTwTI5abqnacNRbiZZdyitZ7ULyLiQUnbzIec1zJdAeG58XTjjQLE4JLlIaA84qpTdM1DHj6YwIpea3DSt00CkHVtOV3DUHiAH261I4fMdyEEiVuwohHVa3i0jhTO7" alt="Marcus Chen" class="relative z-10 w-24 h-24 rounded-full object-cover border-2 border-cyan-highlight/60 shadow-xl" data-stitch-original-src="b707360834fee6c9===../../images/avatar_marcus.jpg">
+      </div>
+
+      <div class="flex flex-col items-center gap-gutter-xs">
+        <h1 id="incoming-caller-mob" data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface">Marcus Chen</h1>
+        <p data-design-text-token="body-md" class="font-body text-body-md text-cyan-highlight">Incoming Video Call...</p>
+      </div>
+
+      <div class="w-full flex items-center justify-center gap-section pt-gutter-sm">
+        <div class="flex flex-col items-center gap-gutter-xs">
+          <a href="../calls-mobile/CallsMobile.html" aria-label="Decline call" class="w-16 h-16 rounded-full bg-error text-on-error shadow-lg shadow-error/30 flex items-center justify-center">
+            <span class="material-symbols-outlined text-[28px]" aria-hidden="true">call_end</span>
+          </a>
+          <span class="font-label text-label-md text-on-surface-variant">Decline</span>
+        </div>
+
+        <div class="flex flex-col items-center gap-gutter-xs">
+          <a href="../active-call-desktop/ActiveCallDesktop.html" aria-label="Answer call" class="w-16 h-16 rounded-full bg-mesh-emerald text-on-tertiary shadow-lg shadow-mesh-emerald/30 flex items-center justify-center">
+            <span class="material-symbols-outlined text-[28px]" aria-hidden="true">videocam</span>
+          </a>
+          <span class="font-label text-label-md text-on-tertiary-container">Answer</span>
+        </div>
+      </div>
+    </section>
+  </main>
+
+
+</body></html>

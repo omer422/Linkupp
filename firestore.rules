@@ -1,0 +1,58 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isOwner(uid) {
+      return isSignedIn() && request.auth.uid == uid;
+    }
+
+    match /users/{userId} {
+      allow read, list: if isSignedIn();
+      allow write: if isOwner(userId);
+    }
+
+    match /e2ee_keys/{userId} {
+      allow read, list: if isSignedIn();
+      allow write: if isOwner(userId);
+    }
+
+    match /threads/{threadId} {
+      allow read, list, write: if isSignedIn();
+
+      match /messages/{messageId} {
+        allow read, list: if isSignedIn();
+        allow create: if isSignedIn() && request.resource.data.senderId == request.auth.uid;
+        allow update, delete: if isSignedIn();
+      }
+    }
+
+    match /conversations/{conversationId} {
+      allow read, list, write: if isSignedIn();
+
+      match /messages/{messageId} {
+        allow read, list: if isSignedIn();
+        allow create: if isSignedIn() && request.resource.data.senderId == request.auth.uid;
+        allow update, delete: if isSignedIn();
+      }
+    }
+
+    match /contact_requests/{reqId} {
+      allow read, list, write: if isSignedIn();
+    }
+
+    match /statuses/{statusId} {
+      allow read, list, write: if isSignedIn();
+    }
+
+    match /groups/{groupId} {
+      allow read, list, write: if isSignedIn();
+
+      match /messages/{messageId} {
+        allow read, list, write: if isSignedIn();
+      }
+    }
+  }
+}

@@ -1,0 +1,284 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Linkupp — Login &amp; Sign Up (Mobile)</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="82e1e13270d01924===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'obsidian-bg': '#060B17',
+        'glass-card': '#0D162A',
+        'electric-blue': '#1877F2',
+        'cyan-highlight': '#00D2FF',
+        'mesh-emerald': '#10B981',
+        'official-gold': '#F59E0B',
+        'ptt-purple': '#7C3AED',
+        'sos-red': '#EF4444',
+        'sos-red-deep': '#B91C1C',
+        'light-canvas': '#F4F6FB',
+        'light-card': '#FFFFFF',
+        'light-ink': '#0F172A',
+        'light-muted': '#475569',
+        'light-border': '#CBD5E1',
+        'crisp-white': '#F8FAFC',
+        'muted-slate': '#94A3B8',
+        'surface': '#060B17',
+        'on-surface': '#F8FAFC',
+        'on-surface-variant': '#94A3B8',
+        'surface-container': '#0D162A',
+        'surface-container-high': '#161B28',
+        'outline': '#414755',
+        'outline-variant': '#2B303E',
+        'primary': '#005BC0',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#002E69',
+        'on-primary-container': '#D8E2FF',
+        'secondary': '#00D2FF',
+        'on-secondary': '#001F28',
+        'tertiary': '#10B981',
+        'on-tertiary': '#002113',
+        'tertiary-container': '#003824',
+        'on-tertiary-container': '#6FFBBE',
+        'error': '#DD3739',
+        'on-error': '#060606',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '20px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"Red Hat Mono"', 'monospace'],
+        'otp': ['"Plus Jakarta Sans"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '48px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'display-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.4px', fontWeight: '600' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'body-lg': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '500' }],
+        'otp-digit': ['22px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '280ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-enter': 'cubic-bezier(0.16, 1, 0.3, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Plus+Jakarta+Sans:wght@500;600;700&amp;family=Red+Hat+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-obsidian-bg text-on-surface font-body antialiased selection:bg-electric-blue/30 selection:text-on-surface">
+  <main class="min-h-screen w-full relative overflow-hidden flex flex-col items-center justify-center p-page-margin gap-gutter-lg">
+    <!-- Subtle radial ambient glow -->
+    <div class="pointer-events-none absolute inset-0 flex items-center justify-center" aria-hidden="true">
+      <div class="w-80 h-80 rounded-full bg-electric-blue/15 blur-3xl"></div>
+      <div class="w-56 h-56 rounded-full bg-cyan-highlight/10 blur-3xl -ml-16 -mt-20"></div>
+    </div>
+
+    <!-- Brand header -->
+    <header class="relative z-10 flex items-center gap-gutter-md">
+      <svg class="w-8 h-8" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Linkupp monogram">
+        <defs>
+          <linearGradient id="lBubbleCyanAuthMob" x1="16" y1="8" x2="40" y2="36" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#00D2FF"></stop>
+            <stop offset="100%" stop-color="#1877F2"></stop>
+          </linearGradient>
+        </defs>
+        <path d="M12 10C10.3431 10 9 11.3431 9 13V31C9 32.6569 10.3431 34 12 34H15L12 39L19.5 34H29C30.6569 34 32 32.6569 32 31V27" stroke="#F8FAFC" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"></path>
+        <path d="M16 16V27H25" stroke="#F8FAFC" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"></path>
+        <path d="M22 14C22 11.7909 23.7909 10 26 10H36C37.6569 10 39 11.3431 39 13V28C39 29.6569 37.6569 31 36 31H33L36 36L28.5 31H26" stroke="url(#lBubbleCyanAuthMob)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"></path>
+      </svg>
+      <div class="flex flex-col">
+        <span data-design-text-token="title-md" class="font-headline text-title-md text-on-surface leading-tight">Linkupp</span>
+        <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Connect freely. Chat privately.</span>
+      </div>
+    </header>
+
+    <!-- Centered glassmorphic card -->
+    <!-- COMPONENT: card-elevated -->
+    <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="relative z-10 w-full rounded-xl bg-glass-card/80 backdrop-blur-xl border border-on-surface/10 p-gutter-xl shadow-2xl shadow-obsidian-bg/80 flex flex-col gap-gutter-lg">
+      <!-- Login / Sign Up segmented pill switcher -->
+      <div role="tablist" aria-label="Authentication mode" class="grid grid-cols-2 gap-gutter-xs p-gutter-xs rounded-full bg-obsidian-bg/80 border border-on-surface/10">
+        <button id="tab-login-mob" role="tab" aria-selected="true" type="button" onclick="switchAuthModeMob(&#39;login&#39;)" class="py-gutter-sm px-gutter-md rounded-full bg-surface-container-high text-on-surface font-label text-label-lg border border-on-surface/10 shadow-sm transition-colors duration-state-change ease-state-change">
+          <span data-design-text-token="label-lg">Log In</span>
+        </button>
+        <button id="tab-signup-mob" role="tab" aria-selected="false" type="button" onclick="switchAuthModeMob(&#39;signup&#39;)" class="py-gutter-sm px-gutter-md rounded-full text-on-surface-variant hover:text-on-surface font-label text-label-lg transition-colors duration-state-change ease-state-change">
+          <span data-design-text-token="label-lg">Sign Up</span>
+        </button>
+      </div>
+
+      <!-- Social OAuth buttons (stacked on mobile for clean touch targets) -->
+      <div class="grid grid-cols-1 gap-gutter-sm">
+        <!-- COMPONENT: button-with-icon -->
+        <button data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-md rounded-md bg-surface-container-high/80 border border-on-surface/10 text-on-surface font-label text-label-lg hover:bg-on-surface/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-highlight transition-colors duration-state-change ease-state-change">
+          <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" aria-hidden="true">
+            <path fill="#EA4335" d="M12 5c1.6 0 3 .6 4.1 1.6l3.1-3.1C17.3 1.7 14.8 1 12 1 7.4 1 3.5 3.6 1.6 7.4l3.6 2.8C6.1 7.2 8.8 5 12 5z"></path>
+            <path fill="#4285F4" d="M23.5 12.3c0-.8-.1-1.6-.2-2.3H12v4.5h6.5c-.3 1.5-1.1 2.8-2.4 3.6l3.7 2.9c2.2-2 3.7-5 3.7-8.7z"></path>
+            <path fill="#FBBC05" d="M5.2 14.8c-.2-.8-.4-1.6-.4-2.8s.1-2 .4-2.8L1.6 6.4C.6 8.4 0 10.6 0 12.9s.6 4.5 1.6 6.5l3.6-2.8z"></path>
+            <path fill="#34A853" d="M12 24c3.2 0 6-1.1 8-3l-3.7-2.9c-1.1.7-2.5 1.2-4.3 1.2-3.2 0-5.9-2.2-6.8-5.1l-3.6 2.8C3.5 21.4 7.4 24 12 24z"></path>
+          </svg>
+          <span data-design-text-token="label-lg">Continue with Google</span>
+        </button>
+
+        <button data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-md rounded-md bg-surface-container-high/80 border border-on-surface/10 text-on-surface font-label text-label-lg hover:bg-on-surface/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-highlight transition-colors duration-state-change ease-state-change">
+          <svg class="w-4 h-4 shrink-0 fill-current" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M16.365 1.43c0 1.14-.493 2.27-1.177 3.08-.744.9-1.99 1.57-2.987 1.57-.12 0-.23-.02-.3-.03-.01-.06-.04-.22-.04-.39 0-1.15.572-2.27 1.206-2.98.804-.94 2.142-1.64 3.248-1.68.03.13.05.28.05.43zm4.565 15.71c-.03.07-.463 1.58-1.518 3.12-.945 1.34-1.94 2.71-3.43 2.71-1.517 0-1.9-.88-3.63-.88-1.698 0-2.302.91-3.67.91-1.377 0-2.332-1.26-3.428-2.8-1.287-1.82-2.323-4.63-2.323-7.28 0-4.28 2.797-6.55 5.552-6.55 1.448 0 2.675.95 3.6.95.865 0 2.222-1.01 3.902-1.01.613 0 2.886.06 4.374 2.19-.13.09-2.383 1.37-2.383 4.19 0 3.26 2.854 4.42 2.955 4.45z"></path>
+          </svg>
+          <span data-design-text-token="label-lg">Sign in with Apple</span>
+        </button>
+      </div>
+
+      <!-- Divider -->
+      <div class="flex items-center gap-gutter-md">
+        <div class="h-px flex-1 bg-on-surface/10"></div>
+        <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">or with credentials</span>
+        <div class="h-px flex-1 bg-on-surface/10"></div>
+      </div>
+
+      <!-- Form -->
+      <form class="flex flex-col gap-gutter-md" onsubmit="return false;">
+        <label data-component-id="input-field-icon" data-component-type="input-field" data-component-variant="with-icon" class="flex flex-col gap-gutter-xs w-full">
+          <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant">Email or Username</span>
+          <div class="relative flex items-center">
+            <span class="material-symbols-outlined text-[18px] text-on-surface-variant absolute left-3.5 pointer-events-none" aria-hidden="true">alternate_email</span>
+            <input type="text" placeholder="elena@linkupp.im" autocomplete="username" class="w-full rounded-md bg-obsidian-bg/70 border border-on-surface/10 pl-10 pr-gutter-lg py-gutter-md font-body text-body-md text-on-surface placeholder:text-on-surface-variant/60 focus:border-cyan-highlight focus:ring-1 focus:ring-cyan-highlight focus:outline-none transition-colors duration-state-change ease-state-change">
+          </div>
+        </label>
+
+        <label data-component-id="input-field-password" data-component-type="input-field" data-component-variant="password" class="flex flex-col gap-gutter-xs w-full">
+          <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant">Password</span>
+          <div class="relative flex items-center">
+            <span class="material-symbols-outlined text-[18px] text-on-surface-variant absolute left-3.5 pointer-events-none" aria-hidden="true">lock</span>
+            <input id="auth-password-mob" type="password" placeholder="Enter your password" autocomplete="current-password" class="w-full rounded-md bg-obsidian-bg/70 border border-on-surface/10 pl-10 pr-11 py-gutter-md font-body text-body-md text-on-surface placeholder:text-on-surface-variant/60 focus:border-cyan-highlight focus:ring-1 focus:ring-cyan-highlight focus:outline-none transition-colors duration-state-change ease-state-change">
+            <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" onclick="togglePasswordMob(&#39;auth-password-mob&#39;, &#39;auth-eye-mob&#39;)" aria-label="Toggle password visibility" class="absolute right-1.5 inline-flex items-center justify-center w-9 h-9 rounded-sm text-on-surface-variant hover:text-on-surface hover:bg-on-surface/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-highlight">
+              <span id="auth-eye-mob" class="material-symbols-outlined text-[19px]" aria-hidden="true">visibility</span>
+            </button>
+          </div>
+        </label>
+
+        <!-- Remember Me + Forgot password? -->
+        <div id="login-extras-mob" class="flex items-center justify-between gap-gutter-sm">
+          <label class="inline-flex items-center gap-gutter-sm cursor-pointer">
+            <input type="checkbox" checked class="w-4 h-4 rounded-sm bg-obsidian-bg border-on-surface/20 text-electric-blue focus:ring-cyan-highlight focus:ring-offset-0">
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Remember Me</span>
+          </label>
+          <a href="#" class="font-label text-label-md text-cyan-highlight hover:underline">
+            <span data-design-text-token="label-md">Forgot password?</span>
+          </a>
+        </div>
+
+        <!-- Compact modern reCAPTCHA verification box (Sign Up state) -->
+        <div id="signup-recaptcha-mob" class="hidden items-center justify-between gap-gutter-md px-gutter-lg py-gutter-md rounded-md bg-obsidian-bg/70 border border-on-surface/10">
+          <label class="inline-flex items-center gap-gutter-md cursor-pointer">
+            <input type="checkbox" class="w-5 h-5 rounded-sm bg-surface-container-high border-on-surface/25 text-mesh-emerald focus:ring-cyan-highlight focus:ring-offset-0">
+            <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface">I&#39;m not a robot</span>
+          </label>
+          <div class="flex flex-col items-end">
+            <span class="material-symbols-outlined text-[20px] text-cyan-highlight" aria-hidden="true">verified_user</span>
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant">reCAPTCHA</span>
+          </div>
+        </div>
+
+        <!-- Primary gradient CTA -->
+        <!-- COMPONENT: button-primary -->
+        <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="submit" class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-xl py-gutter-md rounded-md bg-gradient-to-r from-primary-container to-primary border border-cyan-highlight/35 text-on-primary font-label text-label-lg shadow-lg shadow-electric-blue/20 hover:brightness-110 active:scale-[0.99] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-highlight transition-[transform,opacity,filter] duration-state-change ease-state-change">
+          <span id="auth-submit-label-mob" data-design-text-token="label-lg">Log In</span>
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
+        </button>
+      </form>
+
+      <!-- Bottom emerald-tinted Off-Grid Mesh button -->
+      <div class="pt-gutter-sm border-t border-on-surface/10">
+        <!-- COMPONENT: button-mesh-secondary -->
+        <button data-component-id="button-mesh-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-gutter-md rounded-md bg-mesh-emerald/10 border border-mesh-emerald/30 text-on-tertiary-container font-label text-label-md hover:bg-mesh-emerald/15 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-mesh-emerald transition-colors duration-state-change ease-state-change">
+          <span class="material-symbols-outlined text-[18px] text-mesh-emerald shrink-0" aria-hidden="true">cell_tower</span>
+          <span data-design-text-token="label-md">Open Off-Grid Mesh (Zero Internet Needed)</span>
+        </button>
+      </div>
+    </article>
+  </main>
+
+  <script>
+    function switchAuthModeMob(mode) {
+      const loginTab = document.getElementById('tab-login-mob');
+      const signupTab = document.getElementById('tab-signup-mob');
+      const loginExtras = document.getElementById('login-extras-mob');
+      const signupRecaptcha = document.getElementById('signup-recaptcha-mob');
+      const submitLabel = document.getElementById('auth-submit-label-mob');
+
+      if (mode === 'signup') {
+        signupTab.setAttribute('aria-selected', 'true');
+        loginTab.setAttribute('aria-selected', 'false');
+        signupTab.className = 'py-gutter-sm px-gutter-md rounded-full bg-surface-container-high text-on-surface font-label text-label-lg border border-on-surface/10 shadow-sm transition-colors duration-state-change ease-state-change';
+        loginTab.className = 'py-gutter-sm px-gutter-md rounded-full text-on-surface-variant hover:text-on-surface font-label text-label-lg transition-colors duration-state-change ease-state-change';
+        loginExtras.classList.add('hidden');
+        signupRecaptcha.classList.remove('hidden');
+        signupRecaptcha.classList.add('flex');
+        submitLabel.textContent = 'Create Account';
+      } else {
+        loginTab.setAttribute('aria-selected', 'true');
+        signupTab.setAttribute('aria-selected', 'false');
+        loginTab.className = 'py-gutter-sm px-gutter-md rounded-full bg-surface-container-high text-on-surface font-label text-label-lg border border-on-surface/10 shadow-sm transition-colors duration-state-change ease-state-change';
+        signupTab.className = 'py-gutter-sm px-gutter-md rounded-full text-on-surface-variant hover:text-on-surface font-label text-label-lg transition-colors duration-state-change ease-state-change';
+        loginExtras.classList.remove('hidden');
+        signupRecaptcha.classList.add('hidden');
+        signupRecaptcha.classList.remove('flex');
+        submitLabel.textContent = 'Log In';
+      }
+    }
+
+    function togglePasswordMob(inputId, iconId) {
+      const input = document.getElementById(inputId);
+      const icon = document.getElementById(iconId);
+      if (input.type === 'password') {
+        input.type = 'text';
+        icon.textContent = 'visibility_off';
+      } else {
+        input.type = 'password';
+        icon.textContent = 'visibility';
+      }
+    }
+  </script>
+
+
+</body></html>

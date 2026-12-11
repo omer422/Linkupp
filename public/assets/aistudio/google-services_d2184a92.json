@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "617374675690",
+    "project_id": "linkupp-83871",
+    "storage_bucket": "linkupp-83871.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:617374675690:android:db679cd52c28909af29d93",
+        "android_client_info": {
+          "package_name": "com.linkupp.messenger"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCNy0sm2iWp7KWPZKDcONmES5G05zSTX7I"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

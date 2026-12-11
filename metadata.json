@@ -1,0 +1,6 @@
+{
+  "name": "Linkupp",
+  "description": "Private encrypted messenger with off-grid mesh networking, calls, and status updates.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

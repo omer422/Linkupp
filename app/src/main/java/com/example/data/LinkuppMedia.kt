@@ -1,0 +1,18 @@
+package com.example.data
+
+object LinkuppMedia {
+    const val AVATAR_MARCUS =
+        "https://lh3.googleusercontent.com/aida/ALJJyrBTVFsLLjq4TH1vEZyOpXj23qy1uaUSKwDDfS6V53M2xwQyt1ISkUlf1-PQIOaUxjADrQYw6vELWCNIOpPzA2rFgxMwSFO1DmjF9XpF501RSgOkJSivgGTTwTI5abqnacNRbiZZdyitZ7ULyLiQUnbzIec1zJdAeG58XTjjQLE4JLlIaA84qpTdM1DHj6YwIpea3DSt00CkHVtOV3DUHiAH261I4fMdyEEiVuwohHVa3i0jhTO7"
+
+    const val AVATAR_ARIA =
+        "https://lh3.googleusercontent.com/aida/ALJJyrB96zT2H2VMuscg2dGXBlALez8AUPnO2VeS3h-SFQzNyhQkJDVCWV8ekyDVKRUG2D0RelnI0STc4dvhFv7xyZ7ViCUGRc13hdNDEgjMqSO58xgAXgpFB8QubaMDlH76FZdy5KLTkvE6JagVlkv0OcpB2k11HVqc7kOEJAfXOfRcfgX71ZD5a_QzFmbWOwOfyPL8o_2orxU-eFx_Pg-k3F2mpSwOZ5PN9VsARaBQzN2RKecDJw"
+
+    const val AVATAR_ELENA =
+        "https://lh3.googleusercontent.com/aida/ALJJyrAn21Fpq52zdWUaX9qAMqpWHRmxC8KQfA48JyFixZM556xUXoMC9B4GyaogB-BqqD4hcz9hiloH72YKmMNptrqtpufIcY_gi1smU-ww7soNjRuBLElX6xVAUwib9MfPcHuw8Ul3rrLanNJZTz-O9uic-ZgDQn0VD9zwt3gHYhqM5gKix0b5EyZzOYMWoUAF0f1dIZ0Qe6lM77MVFCIlofcAuwI_2dzIqNSbZ4Alwzgexd1izEI"
+
+    const val MEDIA_MESH_NODE =
+        "https://lh3.googleusercontent.com/aida/ALJJyrAv6serfqo29IIplluZfHjpDuJnPfb7VOSFJ29-Qd0znsEWQSLnIxMHBmNWi7QEcodxvMmePd3EPkFzGbqlYo3VRefkpIKavjmaOsL3a5YkmL19tqwLwy_BHtHtorGjqNAApMBIoKhwY6I7asEqSgAZverojTlM9WdjnmV_mglq8cUuuwLDBYNUdoRPbpy7OWlYa1tov3ASKNLYRUaRiW__3k9DBkfbkXAFFRBD-XqSpcxbRmCaM1s"
+
+    const val MEDIA_ARCHITECTURE =
+        "https://lh3.googleusercontent.com/aida/ALJJyrADiDcb2smfN5rKJ7Rrt1-sae_uqxV1Sn-hOyEaFczs7xiD_th1wYn3eD4nRI_5ItqzJQg73M8OoKxtPXZZB7-pjWXfGXvViYm43Wbm2Okm_wVWj6XMdxa0TA4WzbFl2BRAlk4u75uaxJ0I3877VxKKGZkWouPsTotrpzichEVd48J5ldra7W1dFy44jVDhdOXowZobfJ6EOEcTPxpWew9YCLwrv5YhkudjSqHmHVpCX794DWEC3hNOVd3O"
+}
